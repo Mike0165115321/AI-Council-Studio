@@ -156,30 +156,31 @@ class Episode:
         return ep
 
 
-# Default voice assignment
+# Default voice assignment — all Thai voices (th-TH)
+# Mix of male (Niwat) and female (Premwadee, Achara) for variety
 _DEFAULT_VOICES = {
     "professional": "th-TH-NiwatNeural",
-    "cocky": "en-US-AndrewMultilingualNeural",
-    "polite": "en-US-GuyNeural",
+    "cocky": "th-TH-NiwatNeural",
+    "polite": "th-TH-PremwadeeNeural",
     "helpful": "th-TH-PremwadeeNeural",
-    "extra": "en-US-AriaNeural",
-    "hyper": "en-US-AnaNeural",
-    "overthinker": "en-US-AvaMultilingualNeural",
-    "eager": "en-US-BrianNeural",
-    "confident": "en-US-BrianMultilingualNeural",
-    "chill": "en-US-AvaMultilingualNeural",
-    "arrogant": "en-US-ChristopherNeural",
+    "extra": "th-TH-AcharaNeural",
+    "hyper": "th-TH-AcharaNeural",
+    "overthinker": "th-TH-NiwatNeural",
+    "eager": "th-TH-PremwadeeNeural",
+    "confident": "th-TH-NiwatNeural",
+    "chill": "th-TH-PremwadeeNeural",
+    "arrogant": "th-TH-NiwatNeural",
     "sleepy": "th-TH-NiwatNeural",
-    "deep": "en-US-EricNeural",
-    "grumpy": "en-GB-ThomasNeural",
-    "mysterious": "en-US-AndrewMultilingualNeural",
-    "chaos": "th-TH-PremwadeeNeural",
-    "serious": "en-US-ChristopherNeural",
-    "searchy": "en-US-EmmaNeural",
-    "confused": "th-TH-NiwatNeural",
+    "deep": "th-TH-NiwatNeural",
+    "grumpy": "th-TH-NiwatNeural",
+    "mysterious": "th-TH-AcharaNeural",
+    "chaos": "th-TH-AcharaNeural",
+    "serious": "th-TH-NiwatNeural",
+    "searchy": "th-TH-PremwadeeNeural",
+    "confused": "th-TH-PremwadeeNeural",
 }
 
 
 def _default_voice(name: str, mood: Mood) -> str:
     """Auto-assign a voice based on mood"""
-    return _DEFAULT_VOICES.get(mood.value, "en-US-JennyNeural")
+    return _DEFAULT_VOICES.get(mood.value, "th-TH-NiwatNeural")

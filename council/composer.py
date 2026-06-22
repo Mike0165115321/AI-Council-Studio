@@ -28,7 +28,7 @@ class Composer:
             output: output HTML path
         """
         # Flatten all dialogue lines with timing
-        flat_lines = self._flatten(episode, timing)
+        flat_lines = self._flatten(episode, timing, audio_dir)
         total_duration = sum(l["end"] - l["start"] for l in flat_lines) + 5.0
 
         html = self._build_html(episode, flat_lines, total_duration, audio_dir)
@@ -38,7 +38,8 @@ class Composer:
 
         return total_duration
 
-    def _flatten(self, episode: Episode, timing: Dict[str, float]) -> List[dict]:
+    def _flatten(self, episode: Episode, timing: Dict[str, float],
+                 audio_dir: str = "assets/tts") -> List[dict]:
         """Flatten script into timeline with cumulative timing"""
         lines = []
         current_time = 0.0

@@ -66,7 +66,7 @@ class Council:
             for item in scene.content:
                 if isinstance(item, Dialogue):
                     agent = self.episode.agents.get(item.agent)
-                    voice = agent.tts_voice if agent else "en-US-JennyNeural"
+                    voice = agent.tts_voice if agent else "th-TH-NiwatNeural"
                     lines.append((f"line_{line_idx:04d}", item.text, voice))
                     line_idx += 1
 
