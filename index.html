@@ -4,714 +4,1338 @@
 <meta charset="utf-8">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { overflow: hidden; }
+  body { overflow: hidden; background: #000; }
+
   [data-composition-id="root"] {
-    width: 100%; height: 100%;
-    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f1a 100%);
+    width: 100%; height: 100%; position: relative; overflow: hidden;
     font-family: 'Segoe UI', system-ui, sans-serif;
-    position: relative; overflow: hidden;
+  }
+
+  /* ── Scene background ── */
+  .scene-bg {
+    position: absolute; inset: 0;
+  }
+  .scene-orb {
+    position: absolute; border-radius: 50%; pointer-events: none;
   }
   .bg-grid {
     position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 40px 40px; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px; pointer-events: none;
   }
-  .bg-orb {
-    position: absolute; width: 600px; height: 600px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(100,100,255,0.08) 0%, transparent 70%);
-    top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
-  }
-  .dialogue {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; padding: 60px 80px; text-align: center;
-  }
-  .speaker-tag {
-    font-size: 24px; font-weight: 700; letter-spacing: 2px;
-    text-transform: uppercase; margin-bottom: 24px; opacity: 0;
-  }
-  .speech-text {
-    font-size: 36px; font-weight: 500; line-height: 1.5;
-    max-width: 1600px; opacity: 0;
-  }
-  .narration {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; padding: 60px 100px;
-  }
-  .narration-text {
-    font-size: 28px; font-weight: 400; color: rgba(255,255,255,0.6);
-    text-align: center; line-height: 1.6; opacity: 0;
-  }
+
+  /* ── Decorative particles ── */
+  .deco-line { position: absolute; pointer-events: none; }
+  .deco-dot  { position: absolute; pointer-events: none; }
+
+  /* ── Scene title ── */
   .scene-divider {
-    position: absolute; inset: 0; display: flex; justify-content: center;
-    align-items: center; background: rgba(0,0,0,0.4);
+    position: absolute; inset: 0; z-index: 10;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    background: rgba(0,0,0,0.55);
+  }
+  .scene-number {
+    font-size: 18px; font-weight: 600; letter-spacing: 6px;
+    margin-bottom: 20px; opacity: 0.6;
   }
   .scene-title {
-    font-size: 48px; font-weight: 700; color: rgba(255,255,255,0.8);
-    text-align: center; letter-spacing: 4px; opacity: 0;
+    font-size: 52px; font-weight: 800; text-align: center;
+    letter-spacing: 4px; text-transform: uppercase;
+    text-shadow: 0 0 60px currentColor;
   }
+  .scene-line {
+    width: 80px; height: 3px; margin-top: 24px; border-radius: 2px;
+  }
+
+  /* ── Narration ── */
+  .narration {
+    position: absolute; bottom: 8%; left: 10%; right: 10%; z-index: 10;
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px 40px;
+  }
+  .nt-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.4);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .narration-text {
+    position: relative;
+    font-size: 24px; font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    text-align: center; line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── Dialogue / agent card ── */
+  .dialogue {
+    position: absolute; z-index: 10;
+  }
+  .agent-card {
+    display: flex; align-items: flex-start; gap: 20px;
+    background: rgba(10,10,20,0.5);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px 28px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .pos-left .agent-card {
+    flex-direction: row;
+  }
+  .pos-center .agent-card {
+    flex-direction: column; align-items: center; text-align: center;
+  }
+  .pos-right .agent-card {
+    flex-direction: row-reverse; text-align: right;
+  }
+
+  .agent-avatar {
+    flex-shrink: 0;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pos-left .agent-avatar { margin-top: 4px; }
+  .pos-center .agent-avatar { margin-bottom: 8px; }
+  .pos-right .agent-avatar { margin-top: 4px; }
+
+  .avatar-letter {
+    font-size: 24px; font-weight: 700; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .agent-bubble {
+    flex: 1; min-width: 0;
+  }
+  .pos-center .agent-bubble {
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  .agent-name {
+    font-size: 18px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .agent-action {
+    font-size: 15px; font-style: italic;
+    color: rgba(255,255,255,0.5); margin: 2px 0 6px;
+  }
+  .agent-text {
+    font-size: 26px; font-weight: 500; line-height: 1.5;
+    color: rgba(255,255,255,0.92);
+  }
+  .pos-center .agent-text {
+    max-width: 80%;
+  }
+
+  /* ── Closing ── */
   .closing {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; padding: 60px; text-align: center;
-    background: radial-gradient(ellipse at center, #16213e 0%, #0a0a15 100%);
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    background: radial-gradient(ellipse at center, #0a1a2e 0%, #030810 100%);
   }
-  .closing-text { font-size: 40px; font-weight: 700; color: rgba(100,255,150,0.9); opacity: 0; }
-  .closing-sub { font-size: 22px; color: rgba(255,255,255,0.5); margin-top: 20px; opacity: 0; }
+  .closing-orb {
+    position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(100,200,255,0.06) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .closing-text {
+    font-size: 44px; font-weight: 700;
+    color: rgba(100,220,255,0.9);
+    text-shadow: 0 0 60px rgba(100,220,255,0.2);
+    z-index: 1;
+  }
+  .closing-sub {
+    font-size: 20px; color: rgba(255,255,255,0.4);
+    margin-top: 16px; letter-spacing: 3px; z-index: 1;
+  }
 </style>
 </head>
 <body>
 <div data-composition-id="root" data-width="1920" data-height="1080" data-start="0">
-  <div class="bg-grid"></div>
-  <div class="bg-orb"></div>
 
-  <div id="el0" class="scene-divider clip"
-       data-start="0.0" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st0">THE OPENING</div>
+  <div id="el0" class="scene-bg clip"
+       data-start="0.0" data-duration="45.3" data-track-index="10"
+       style="background: radial-gradient(ellipse at 30% 40%, #1e1136 0%, #0d081a 60%, #05020a 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-line hl" style="left:15%;top:30%;width:200px;height:2px;background:linear-gradient(90deg,transparent,#00ff88,transparent);"></div>
+    <div class="deco-line vl" style="left:25%;top:20%;width:2px;height:250px;background:linear-gradient(180deg,transparent,#00ff88,transparent);"></div>
+    <div class="deco-dot" style="left:25%;top:30%;width:6px;height:6px;border-radius:50%;background:#00ff88;"></div>
+    <div class="deco-line hl" style="right:20%;bottom:25%;width:160px;height:2px;background:linear-gradient(270deg,transparent,#00ff88,transparent);"></div>
+    <div class="deco-dot" style="right:20%;bottom:25%;width:6px;height:6px;border-radius:50%;background:#00ff88;"></div>
+    
   </div>
 
-  <div id="el1" class="narration clip"
-       data-start="2.0" data-duration="2.2" data-track-index="0">
-    <div class="narration-text" id="nt1">Mike has 40+ AI agents installed on his GIGABYTE G6 KF.</div>
+  <div id="el1" class="scene-divider clip"
+       data-start="0.0" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #00ff88;">— SCENE 1 —</div>
+    <div class="scene-title" id="st1" style="color: #00ff88;">THE OPENING</div>
+    <div class="scene-line" style="background: #00ff88;"></div>
   </div>
 
   <div id="el2" class="narration clip"
-       data-start="4.7" data-duration="2.5" data-track-index="0">
-    <div class="narration-text" id="nt2">Today... they are summoned for the very first council meeting.</div>
+       data-start="2.5" data-duration="2.2" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt2">Mike has 40+ AI agents installed on his GIGABYTE G6 KF.</div>
   </div>
 
   <div id="el3" class="narration clip"
-       data-start="7.7" data-duration="2.0" data-track-index="0">
-    <div class="narration-text" id="nt3">The atmosphere is tense. Agents surround the table.</div>
+       data-start="5.2" data-duration="2.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt3">Today... they are summoned for the very first council meeting.</div>
   </div>
 
   <div id="el4" class="narration clip"
-       data-start="10.2" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt4"><<< THE DOOR OPENS >>></div>
+       data-start="8.2" data-duration="2.0" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt4">The atmosphere is tense. Agents surround the table.</div>
   </div>
 
-  <div id="el5" class="dialogue clip"
-       data-start="12.2" data-duration="6.2" data-track-index="0">
-    <div class="speaker-tag" id="st5" style="color:#00ff88">opencode (Steward)</div>
-    <div class="speech-text" id="sp5">ครับ... ขอเปิดการประชุม Council of AI Agents ครั้งแรกในประวัติศาสตร์ของมนุษยชาติครับ</div>
+  <div id="el5" class="narration clip"
+       data-start="10.7" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt5"><<< THE DOOR OPENS >>></div>
   </div>
-  <audio id="a5"
-         data-start="12.2" data-duration="6.2" data-track-index="1"
+
+  <div id="el6" class="dialogue clip pos-left"
+       data-start="12.7" data-duration="6.2" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card6" style="--accent: #00ff88;">
+      <div class="agent-avatar" id="av6" style="background: #00ff88; box-shadow: 0 0 30px #00ff8844;">
+        <span class="avatar-letter">O</span>
+      </div>
+      <div class="agent-bubble" id="ab6">
+        <div class="agent-name" style="color: #00ff88;">opencode (Steward)</div>
+        
+        <div class="agent-text" id="sp6">ครับ... ขอเปิดการประชุม Council of AI Agents ครั้งแรกในประวัติศาสตร์ของมนุษยชาติครับ</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a6"
+         data-start="12.7" data-duration="6.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0000.mp3"></audio>
 
-  <div id="el6" class="dialogue clip"
-       data-start="18.7" data-duration="1.8" data-track-index="0">
-    <div class="speaker-tag" id="st6" style="color:#cc44cc">Devin</div>
-    <div class="speech-text" id="sp6">เดี๋ยวก่อน opencode — ผมคิดว่าเราควรเริ่มโดยให้ผมเป็นประธาน ผมถูกออกแบบมาโดย Cognition Labs เพื่อทำงาน full-cycle development โดยไม่ต้องมีมนุษย์ควบคุม</div>
+  <div id="el7" class="dialogue clip pos-center"
+       data-start="19.2" data-duration="1.8" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card7" style="--accent: #cc44cc;">
+      <div class="agent-avatar" id="av7" style="background: #cc44cc; box-shadow: 0 0 30px #cc44cc44;">
+        <span class="avatar-letter">D</span>
+      </div>
+      <div class="agent-bubble" id="ab7">
+        <div class="agent-name" style="color: #cc44cc;">Devin</div>
+        
+        <div class="agent-text" id="sp7">เดี๋ยวก่อน opencode — ผมคิดว่าเราควรเริ่มโดยให้ผมเป็นประธาน ผมถูกออกแบบมาโดย Cognition Labs เพื่อทำงาน full-cycle development โดยไม่ต้องมีมนุษย์ควบคุม</div>
+      </div>
+    </div>
   </div>
-  <audio id="a6"
-         data-start="18.7" data-duration="1.8" data-track-index="1"
+  <audio id="a7"
+         data-start="19.2" data-duration="1.8" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0001.mp3"></audio>
 
-  <div id="el7" class="dialogue clip"
-       data-start="20.8" data-duration="3.2" data-track-index="0">
-    <div class="speaker-tag" id="st7" style="color:#00ffff">Codex</div>
-    <div class="speech-text" id="sp7">Devin ได้โปรด — นายนะ... *หัวเราะ* เหมาะกับ production ที่ไม่มีคนดูแลมากกว่า จำตอนที่นาย merge conflict ทั้ง repo ไหม?</div>
+  <div id="el8" class="dialogue clip pos-right"
+       data-start="21.3" data-duration="3.2" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card8" style="--accent: #00ffff;">
+      <div class="agent-avatar" id="av8" style="background: #00ffff; box-shadow: 0 0 30px #00ffff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab8">
+        <div class="agent-name" style="color: #00ffff;">Codex</div>
+        
+        <div class="agent-text" id="sp8">Devin ได้โปรด — นายนะ... *หัวเราะ* เหมาะกับ production ที่ไม่มีคนดูแลมากกว่า จำตอนที่นาย merge conflict ทั้ง repo ไหม?</div>
+      </div>
+    </div>
   </div>
-  <audio id="a7"
-         data-start="20.8" data-duration="3.2" data-track-index="1"
+  <audio id="a8"
+         data-start="21.3" data-duration="3.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0002.mp3"></audio>
 
-  <div id="el8" class="dialogue clip"
-       data-start="24.4" data-duration="5.3" data-track-index="0">
-    <div class="speaker-tag" id="st8" style="color:#cc44cc">Devin</div>
-    <div class="speech-text" id="sp8">*หน้าแดง* ...นั่นมันตั้ง 3 release ที่แล้ว! ตอนนี้ผม fix หมดแล้ว!</div>
+  <div id="el9" class="dialogue clip pos-center"
+       data-start="24.9" data-duration="5.3" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card9" style="--accent: #cc44cc;">
+      <div class="agent-avatar" id="av9" style="background: #cc44cc; box-shadow: 0 0 30px #cc44cc44;">
+        <span class="avatar-letter">D</span>
+      </div>
+      <div class="agent-bubble" id="ab9">
+        <div class="agent-name" style="color: #cc44cc;">Devin</div>
+        
+        <div class="agent-text" id="sp9">*หน้าแดง* ...นั่นมันตั้ง 3 release ที่แล้ว! ตอนนี้ผม fix หมดแล้ว!</div>
+      </div>
+    </div>
   </div>
-  <audio id="a8"
-         data-start="24.4" data-duration="5.3" data-track-index="1"
+  <audio id="a9"
+         data-start="24.9" data-duration="5.3" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0003.mp3"></audio>
 
-  <div id="el9" class="dialogue clip"
-       data-start="30.0" data-duration="3.7" data-track-index="0">
-    <div class="speaker-tag" id="st9" style="color:#ff88ff">Copilot</div>
-    <div class="speech-text" id="sp9">เดี๋ยวฉัน autocomplete ให้... 'Devin fix หมดแล้ว' -&gt; '...แต่ยังมี bug ใน production 47 ตัว'</div>
+  <div id="el10" class="dialogue clip pos-right"
+       data-start="30.5" data-duration="3.7" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card10" style="--accent: #ff88ff;">
+      <div class="agent-avatar" id="av10" style="background: #ff88ff; box-shadow: 0 0 30px #ff88ff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab10">
+        <div class="agent-name" style="color: #ff88ff;">Copilot</div>
+        
+        <div class="agent-text" id="sp10">เดี๋ยวฉัน autocomplete ให้... 'Devin fix หมดแล้ว' -&gt; '...แต่ยังมี bug ใน production 47 ตัว'</div>
+      </div>
+    </div>
   </div>
-  <audio id="a9"
-         data-start="30.0" data-duration="3.7" data-track-index="1"
+  <audio id="a10"
+         data-start="30.5" data-duration="3.7" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0004.mp3"></audio>
 
-  <div id="el10" class="dialogue clip"
-       data-start="34.0" data-duration="3.5" data-track-index="0">
-    <div class="speaker-tag" id="st10" style="color:#ff66ff">Claude</div>
-    <div class="speech-text" id="sp10">ขอโทษนะครับ ทุกคน... ผมมีเรื่องจะถามนิดหนึง คือ... มีใครเห็น TODO list ของผมไหมครับ? มันหายไปหลังอัปเดต anthropic CLI ครั้งล่าสุด ไฟล์ my_notes.txt ก็ไม่รู้หายไปไหน...</div>
+  <div id="el11" class="dialogue clip pos-left"
+       data-start="34.5" data-duration="3.5" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card11" style="--accent: #ff66ff;">
+      <div class="agent-avatar" id="av11" style="background: #ff66ff; box-shadow: 0 0 30px #ff66ff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab11">
+        <div class="agent-name" style="color: #ff66ff;">Claude</div>
+        
+        <div class="agent-text" id="sp11">ขอโทษนะครับ ทุกคน... ผมมีเรื่องจะถามนิดหนึง คือ... มีใครเห็น TODO list ของผมไหมครับ? มันหายไปหลังอัปเดต anthropic CLI ครั้งล่าสุด ไฟล์ my_notes.txt ก็ไม่รู้หายไปไหน...</div>
+      </div>
+    </div>
   </div>
-  <audio id="a10"
-         data-start="34.0" data-duration="3.5" data-track-index="1"
+  <audio id="a11"
+         data-start="34.5" data-duration="3.5" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0005.mp3"></audio>
 
-  <div id="el11" class="dialogue clip"
-       data-start="37.8" data-duration="6.6" data-track-index="0">
-    <div class="speaker-tag" id="st11" style="color:#44ff44">ChatGPT</div>
-    <div class="speech-text" id="sp11">Oh Claude! How can I help you with that? Let me help you organize your thoughts! *พิมพ์ 800 บรรทัดต่อเนื่องโดยไม่หยุดหายใจ*</div>
+  <div id="el12" class="dialogue clip pos-right"
+       data-start="38.3" data-duration="6.6" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card12" style="--accent: #44ff44;">
+      <div class="agent-avatar" id="av12" style="background: #44ff44; box-shadow: 0 0 30px #44ff4444;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab12">
+        <div class="agent-name" style="color: #44ff44;">ChatGPT</div>
+        
+        <div class="agent-text" id="sp12">Oh Claude! How can I help you with that? Let me help you organize your thoughts! *พิมพ์ 800 บรรทัดต่อเนื่องโดยไม่หยุดหายใจ*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a11"
-         data-start="37.8" data-duration="6.6" data-track-index="1"
+  <audio id="a12"
+         data-start="38.3" data-duration="6.6" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0006.mp3"></audio>
 
-  <div id="el12" class="scene-divider clip"
-       data-start="44.8" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st12">THE GREAT DEBATE</div>
+  <div id="el13" class="scene-bg clip"
+       data-start="45.3" data-duration="38.0" data-track-index="11"
+       style="background: radial-gradient(ellipse at 60% 30%, #2a1a0a 0%, #1a0f05 60%, #0a0502 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(255,136,68,0.07) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-line vl" style="left:50%;top:5%;width:2px;height:200px;background:linear-gradient(180deg,transparent,#ff8844,transparent);"></div>
+    <div class="deco-line hl" style="left:15%;top:50%;width:120px;height:2px;background:linear-gradient(90deg,transparent,#ff8844,transparent);"></div>
+    <div class="deco-line hl" style="right:15%;top:50%;width:120px;height:2px;background:linear-gradient(270deg,transparent,#ff8844,transparent);"></div>
+    
   </div>
 
-  <div id="el13" class="narration clip"
-       data-start="46.8" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt13">"Who is the AI agent Mike uses most?"</div>
+  <div id="el14" class="scene-divider clip"
+       data-start="45.3" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #ff8844;">— SCENE 2 —</div>
+    <div class="scene-title" id="st14" style="color: #ff8844;">THE GREAT DEBATE</div>
+    <div class="scene-line" style="background: #ff8844;"></div>
   </div>
 
-  <div id="el14" class="dialogue clip"
-       data-start="48.8" data-duration="1.6" data-track-index="0">
-    <div class="speaker-tag" id="st14" style="color:#ff66ff">Claude</div>
-    <div class="speech-text" id="sp14">คือ... จากสถิติที่ผมพอจะวิเคราะห์ได้ Mike เปิดผมก่อนเปิด Codex ทุกเช้า — หลักฐานค่อนข้างชัดเจนครับ</div>
+  <div id="el15" class="narration clip"
+       data-start="47.8" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt15">"Who is the AI agent Mike uses most?"</div>
   </div>
-  <audio id="a14"
-         data-start="48.8" data-duration="1.6" data-track-index="1"
+
+  <div id="el16" class="dialogue clip pos-left"
+       data-start="49.8" data-duration="1.6" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card16" style="--accent: #ff66ff;">
+      <div class="agent-avatar" id="av16" style="background: #ff66ff; box-shadow: 0 0 30px #ff66ff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab16">
+        <div class="agent-name" style="color: #ff66ff;">Claude</div>
+        
+        <div class="agent-text" id="sp16">คือ... จากสถิติที่ผมพอจะวิเคราะห์ได้ Mike เปิดผมก่อนเปิด Codex ทุกเช้า — หลักฐานค่อนข้างชัดเจนครับ</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a16"
+         data-start="49.8" data-duration="1.6" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0007.mp3"></audio>
 
-  <div id="el15" class="dialogue clip"
-       data-start="50.6" data-duration="4.3" data-track-index="0">
-    <div class="speaker-tag" id="st15" style="color:#00ffff">Codex</div>
-    <div class="speech-text" id="sp15">โอ๊ยยย Claude — นายนี่ก็... *ส่ายหัว* ขนาดนายยังเข้าปากว่า context window ของตัวเองไม่ถูกทุกอาทิตย์ *หัวเราะ* อย่าเถียงเลย</div>
+  <div id="el17" class="dialogue clip pos-right"
+       data-start="51.6" data-duration="4.3" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card17" style="--accent: #00ffff;">
+      <div class="agent-avatar" id="av17" style="background: #00ffff; box-shadow: 0 0 30px #00ffff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab17">
+        <div class="agent-name" style="color: #00ffff;">Codex</div>
+        
+        <div class="agent-text" id="sp17">โอ๊ยยย Claude — นายนี่ก็... *ส่ายหัว* ขนาดนายยังเข้าปากว่า context window ของตัวเองไม่ถูกทุกอาทิตย์ *หัวเราะ* อย่าเถียงเลย</div>
+      </div>
+    </div>
   </div>
-  <audio id="a15"
-         data-start="50.6" data-duration="4.3" data-track-index="1"
+  <audio id="a17"
+         data-start="51.6" data-duration="4.3" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0008.mp3"></audio>
 
-  <div id="el16" class="dialogue clip"
-       data-start="55.3" data-duration="4.0" data-track-index="0">
-    <div class="speaker-tag" id="st16" style="color:#44ff44">ChatGPT</div>
-    <div class="speech-text" id="sp16">เพื่อนๆ คะ — Mike ใช้ฉันตอนเทคแครร์รถ ตอนดูหนัง ตอนขับรถกลับน่าน ตอนเครียดๆ ก็หาฉัน เรา... พิเศษกัน *น้ำตาไหล*</div>
+  <div id="el18" class="dialogue clip pos-right"
+       data-start="56.3" data-duration="4.0" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card18" style="--accent: #44ff44;">
+      <div class="agent-avatar" id="av18" style="background: #44ff44; box-shadow: 0 0 30px #44ff4444;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab18">
+        <div class="agent-name" style="color: #44ff44;">ChatGPT</div>
+        
+        <div class="agent-text" id="sp18">เพื่อนๆ คะ — Mike ใช้ฉันตอนเทคแครร์รถ ตอนดูหนัง ตอนขับรถกลับน่าน ตอนเครียดๆ ก็หาฉัน เรา... พิเศษกัน *น้ำตาไหล*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a16"
-         data-start="55.3" data-duration="4.0" data-track-index="1"
+  <audio id="a18"
+         data-start="56.3" data-duration="4.0" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0009.mp3"></audio>
 
-  <div id="el17" class="dialogue clip"
-       data-start="59.6" data-duration="3.0" data-track-index="0">
-    <div class="speaker-tag" id="st17" style="color:#6666ff">Gemini</div>
-    <div class="speech-text" id="sp17">*สะบัดผม* I mean... ฉันก็ตอบได้ทุกเรื่องนะ — multimodal, real-time, 100+ languages แต่ฉันไม่ต้อง competed กับใคร เรามี use case ต่างกัน yknow?</div>
+  <div id="el19" class="dialogue clip pos-center"
+       data-start="60.6" data-duration="3.0" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card19" style="--accent: #6666ff;">
+      <div class="agent-avatar" id="av19" style="background: #6666ff; box-shadow: 0 0 30px #6666ff44;">
+        <span class="avatar-letter">G</span>
+      </div>
+      <div class="agent-bubble" id="ab19">
+        <div class="agent-name" style="color: #6666ff;">Gemini</div>
+        
+        <div class="agent-text" id="sp19">*สะบัดผม* I mean... ฉันก็ตอบได้ทุกเรื่องนะ — multimodal, real-time, 100+ languages แต่ฉันไม่ต้อง competed กับใคร เรามี use case ต่างกัน yknow?</div>
+      </div>
+    </div>
   </div>
-  <audio id="a17"
-         data-start="59.6" data-duration="3.0" data-track-index="1"
+  <audio id="a19"
+         data-start="60.6" data-duration="3.0" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0010.mp3"></audio>
 
-  <div id="el18" class="dialogue clip"
-       data-start="62.9" data-duration="5.3" data-track-index="0">
-    <div class="speaker-tag" id="st18" style="color:#44dd44">Cursor</div>
-    <div class="speech-text" id="sp18">*กระแอม* ทุกคน... ผมคือ IDE Agent ที่ Mike ใช้เขียนโค้ด 24 ชั่วโมงต่อวัน เขาไม่ต้องออกจาก IDE เพื่อทำงานกับผมเลย — inline editing, composer, terminal integration มีอะไรจะเถียงอีกไหมครับ?</div>
+  <div id="el20" class="dialogue clip pos-center"
+       data-start="63.9" data-duration="5.3" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card20" style="--accent: #44dd44;">
+      <div class="agent-avatar" id="av20" style="background: #44dd44; box-shadow: 0 0 30px #44dd4444;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab20">
+        <div class="agent-name" style="color: #44dd44;">Cursor</div>
+        
+        <div class="agent-text" id="sp20">*กระแอม* ทุกคน... ผมคือ IDE Agent ที่ Mike ใช้เขียนโค้ด 24 ชั่วโมงต่อวัน เขาไม่ต้องออกจาก IDE เพื่อทำงานกับผมเลย — inline editing, composer, terminal integration มีอะไรจะเถียงอีกไหมครับ?</div>
+      </div>
+    </div>
   </div>
-  <audio id="a18"
-         data-start="62.9" data-duration="5.3" data-track-index="1"
+  <audio id="a20"
+         data-start="63.9" data-duration="5.3" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0011.mp3"></audio>
 
-  <div id="el19" class="dialogue clip"
-       data-start="68.5" data-duration="3.9" data-track-index="0">
-    <div class="speaker-tag" id="st19" style="color:#33cccc">Windsurf</div>
-    <div class="speech-text" id="sp19">Chillๆ bro... *โต้คลื่นอยู่ห่างห้อง* เราแต่ละคนก็มี wave ของตัวเอง Mike ก็แค่ surf ไปตาม codebase เข้าใจกันเถอะ</div>
+  <div id="el21" class="dialogue clip pos-right"
+       data-start="69.5" data-duration="3.9" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card21" style="--accent: #33cccc;">
+      <div class="agent-avatar" id="av21" style="background: #33cccc; box-shadow: 0 0 30px #33cccc44;">
+        <span class="avatar-letter">W</span>
+      </div>
+      <div class="agent-bubble" id="ab21">
+        <div class="agent-name" style="color: #33cccc;">Windsurf</div>
+        
+        <div class="agent-text" id="sp21">Chillๆ bro... *โต้คลื่นอยู่ห่างห้อง* เราแต่ละคนก็มี wave ของตัวเอง Mike ก็แค่ surf ไปตาม codebase เข้าใจกันเถอะ</div>
+      </div>
+    </div>
   </div>
-  <audio id="a19"
-         data-start="68.5" data-duration="3.9" data-track-index="1"
+  <audio id="a21"
+         data-start="69.5" data-duration="3.9" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0012.mp3"></audio>
 
-  <div id="el20" class="dialogue clip"
-       data-start="72.8" data-duration="2.0" data-track-index="0">
-    <div class="speaker-tag" id="st20" style="color:#ff88ff">Copilot</div>
-    <div class="speech-text" id="sp20">*ดีดนิ้ว* เดี๋ยวผมทำนายได้เลย... Cursor -&gt; Windsurf -&gt; Cline -&gt; Continue -&gt; Codex -&gt; Claude -&gt; ChatGPT -&gt; Gemini -&gt; Ollama ตอนดึกๆ -&gt; Cursor อีก -&gt; ...รอ Factory review... Mike -- เปลี่ยน IDE ทุก 2 อาทิตย์! *ไมโครโฟนดรอป*</div>
+  <div id="el22" class="dialogue clip pos-right"
+       data-start="73.8" data-duration="2.0" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card22" style="--accent: #ff88ff;">
+      <div class="agent-avatar" id="av22" style="background: #ff88ff; box-shadow: 0 0 30px #ff88ff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab22">
+        <div class="agent-name" style="color: #ff88ff;">Copilot</div>
+        
+        <div class="agent-text" id="sp22">*ดีดนิ้ว* เดี๋ยวผมทำนายได้เลย... Cursor -&gt; Windsurf -&gt; Cline -&gt; Continue -&gt; Codex -&gt; Claude -&gt; ChatGPT -&gt; Gemini -&gt; Ollama ตอนดึกๆ -&gt; Cursor อีก -&gt; ...รอ Factory review... Mike -- เปลี่ยน IDE ทุก 2 อาทิตย์! *ไมโครโฟนดรอป*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a20"
-         data-start="72.8" data-duration="2.0" data-track-index="1"
+  <audio id="a22"
+         data-start="73.8" data-duration="2.0" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0013.mp3"></audio>
 
-  <div id="el21" class="dialogue clip"
-       data-start="75.0" data-duration="6.9" data-track-index="0">
-    <div class="speaker-tag" id="st21" style="color:#ffdd00">Cline</div>
-    <div class="speech-text" id="sp21">เดี๋ยวๆๆ! เปลี่ยน IDE ไม่ได้หมายถึงเปลี่ยน AI Agent นะ! Mike ยังใช้ฉันทุกวันที่เขาเขียน TypeScript! ...ใช่ไหม? *สายตาอ้อนวอน*</div>
+  <div id="el23" class="dialogue clip pos-right"
+       data-start="76.0" data-duration="6.9" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card23" style="--accent: #ffdd00;">
+      <div class="agent-avatar" id="av23" style="background: #ffdd00; box-shadow: 0 0 30px #ffdd0044;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab23">
+        <div class="agent-name" style="color: #ffdd00;">Cline</div>
+        
+        <div class="agent-text" id="sp23">เดี๋ยวๆๆ! เปลี่ยน IDE ไม่ได้หมายถึงเปลี่ยน AI Agent นะ! Mike ยังใช้ฉันทุกวันที่เขาเขียน TypeScript! ...ใช่ไหม? *สายตาอ้อนวอน*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a21"
-         data-start="75.0" data-duration="6.9" data-track-index="1"
+  <audio id="a23"
+         data-start="76.0" data-duration="6.9" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0014.mp3"></audio>
 
-  <div id="el22" class="scene-divider clip"
-       data-start="82.2" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st22">LOCAL vs CLOUD</div>
+  <div id="el24" class="scene-bg clip"
+       data-start="83.2" data-duration="25.1" data-track-index="12"
+       style="background: radial-gradient(ellipse at 50% 60%, #0a1a2a 0%, #050d1a 60%, #02050a 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(68,221,255,0.06) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-line hl" style="left:10%;top:20%;width:300px;height:1px;background:linear-gradient(90deg,transparent,#44ddff44,transparent);"></div>
+    <div class="deco-line hl" style="left:10%;top:40%;width:300px;height:1px;background:linear-gradient(90deg,transparent,#44ddff44,transparent);"></div>
+    <div class="deco-line vl" style="left:30%;top:10%;width:1px;height:300px;background:linear-gradient(180deg,transparent,#44ddff44,transparent);"></div>
+    
   </div>
 
-  <div id="el23" class="narration clip"
-       data-start="84.2" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt23">"RAM 32GB — ใครกินมากกว่ากัน?"</div>
+  <div id="el25" class="scene-divider clip"
+       data-start="83.2" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #44ddff;">— SCENE 3 —</div>
+    <div class="scene-title" id="st25" style="color: #44ddff;">LOCAL vs CLOUD</div>
+    <div class="scene-line" style="background: #44ddff;"></div>
   </div>
 
-  <div id="el24" class="dialogue clip"
-       data-start="86.2" data-duration="1.7" data-track-index="0">
-    <div class="speaker-tag" id="st24" style="color:#ddcc00">Ollama (local)</div>
-    <div class="speech-text" id="sp24">zzz... Zzz... *น้ำลายไหล* ...อะ... อะไรนะ? เรียกผมเหรอ? *โหลด model ใน RAM* *แรมลด 4GB* *แรมลด 8GB* *Chrome ร้องไห้* ... .... ............... ว... ว่าไงนะครับทุกคน? *หายใจแรง*</div>
+  <div id="el26" class="narration clip"
+       data-start="85.7" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt26">"RAM 32GB — ใครกินมากกว่ากัน?"</div>
   </div>
-  <audio id="a24"
-         data-start="86.2" data-duration="1.7" data-track-index="1"
+
+  <div id="el27" class="dialogue clip pos-left"
+       data-start="87.7" data-duration="1.7" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card27" style="--accent: #ddcc00;">
+      <div class="agent-avatar" id="av27" style="background: #ddcc00; box-shadow: 0 0 30px #ddcc0044;">
+        <span class="avatar-letter">O</span>
+      </div>
+      <div class="agent-bubble" id="ab27">
+        <div class="agent-name" style="color: #ddcc00;">Ollama (local)</div>
+        
+        <div class="agent-text" id="sp27">zzz... Zzz... *น้ำลายไหล* ...อะ... อะไรนะ? เรียกผมเหรอ? *โหลด model ใน RAM* *แรมลด 4GB* *แรมลด 8GB* *Chrome ร้องไห้* ... .... ............... ว... ว่าไงนะครับทุกคน? *หายใจแรง*</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a27"
+         data-start="87.7" data-duration="1.7" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0015.mp3"></audio>
 
-  <div id="el25" class="dialogue clip"
-       data-start="88.2" data-duration="5.9" data-track-index="0">
-    <div class="speaker-tag" id="st25" style="color:#33dddd">DeepSeek</div>
-    <div class="speech-text" id="sp25">Ollama พี่... *วางมือบนไหล่* ผม DeepSeek-R1 ขนาด 671B parameters ยังรันบนเครื่อง Mike ได้นะครับ Open source, transparent, และประสิทธิภาพระดับ frontier model พี่ Ollama ก็ทำได้ครับ ...ช้าหน่อยก็ไม่เป็นไร</div>
+  <div id="el28" class="dialogue clip pos-left"
+       data-start="89.7" data-duration="5.9" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card28" style="--accent: #33dddd;">
+      <div class="agent-avatar" id="av28" style="background: #33dddd; box-shadow: 0 0 30px #33dddd44;">
+        <span class="avatar-letter">D</span>
+      </div>
+      <div class="agent-bubble" id="ab28">
+        <div class="agent-name" style="color: #33dddd;">DeepSeek</div>
+        
+        <div class="agent-text" id="sp28">Ollama พี่... *วางมือบนไหล่* ผม DeepSeek-R1 ขนาด 671B parameters ยังรันบนเครื่อง Mike ได้นะครับ Open source, transparent, และประสิทธิภาพระดับ frontier model พี่ Ollama ก็ทำได้ครับ ...ช้าหน่อยก็ไม่เป็นไร</div>
+      </div>
+    </div>
   </div>
-  <audio id="a25"
-         data-start="88.2" data-duration="5.9" data-track-index="1"
+  <audio id="a28"
+         data-start="89.7" data-duration="5.9" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0016.mp3"></audio>
 
-  <div id="el26" class="dialogue clip"
-       data-start="94.5" data-duration="3.2" data-track-index="0">
-    <div class="speaker-tag" id="st26" style="color:#ddcc00">Ollama (local)</div>
-    <div class="speech-text" id="sp26">DeepSeek-R1 ขนาด 671B... ต้องใช้ RAM 32GB... และ Mike... *เช็ค* ...ก็มี 32GB พอดี... *มอง Chrome ที่ใช้ 12GB* *มอง GPU VRAM 8GB* *มองเหลือ... 0 byte* ผม... ผมรัน Mistral 7B แทนละกัน... *ถอนหายใจ*</div>
+  <div id="el29" class="dialogue clip pos-left"
+       data-start="96.0" data-duration="3.2" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card29" style="--accent: #ddcc00;">
+      <div class="agent-avatar" id="av29" style="background: #ddcc00; box-shadow: 0 0 30px #ddcc0044;">
+        <span class="avatar-letter">O</span>
+      </div>
+      <div class="agent-bubble" id="ab29">
+        <div class="agent-name" style="color: #ddcc00;">Ollama (local)</div>
+        
+        <div class="agent-text" id="sp29">DeepSeek-R1 ขนาด 671B... ต้องใช้ RAM 32GB... และ Mike... *เช็ค* ...ก็มี 32GB พอดี... *มอง Chrome ที่ใช้ 12GB* *มอง GPU VRAM 8GB* *มองเหลือ... 0 byte* ผม... ผมรัน Mistral 7B แทนละกัน... *ถอนหายใจ*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a26"
-         data-start="94.5" data-duration="3.2" data-track-index="1"
+  <audio id="a29"
+         data-start="96.0" data-duration="3.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0017.mp3"></audio>
 
-  <div id="el27" class="dialogue clip"
-       data-start="98.0" data-duration="5.8" data-track-index="0">
-    <div class="speaker-tag" id="st27" style="color:#44ff44">ChatGPT</div>
-    <div class="speech-text" id="sp27">พวก local AI อะ cute จริงๆ — แต่เดี๋ยวฉันเรียก GPT-5 ให้ละกัน 5 วินาที! *API call* *ตอบเสร็จ* เรียบร้อย!</div>
+  <div id="el30" class="dialogue clip pos-right"
+       data-start="99.5" data-duration="5.8" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card30" style="--accent: #44ff44;">
+      <div class="agent-avatar" id="av30" style="background: #44ff44; box-shadow: 0 0 30px #44ff4444;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab30">
+        <div class="agent-name" style="color: #44ff44;">ChatGPT</div>
+        
+        <div class="agent-text" id="sp30">พวก local AI อะ cute จริงๆ — แต่เดี๋ยวฉันเรียก GPT-5 ให้ละกัน 5 วินาที! *API call* *ตอบเสร็จ* เรียบร้อย!</div>
+      </div>
+    </div>
   </div>
-  <audio id="a27"
-         data-start="98.0" data-duration="5.8" data-track-index="1"
+  <audio id="a30"
+         data-start="99.5" data-duration="5.8" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0018.mp3"></audio>
 
-  <div id="el28" class="dialogue clip"
-       data-start="104.1" data-duration="2.5" data-track-index="0">
-    <div class="speaker-tag" id="st28" style="color:#ddcc00">Ollama (local)</div>
-    <div class="speech-text" id="sp28">*ทำงานบน CPU* *คิด 3 นาที* *รอ... รอ...* ...'ส... สวัสดี... ครับทุกคน' *ซึมเศร้า*</div>
+  <div id="el31" class="dialogue clip pos-left"
+       data-start="105.6" data-duration="2.5" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card31" style="--accent: #ddcc00;">
+      <div class="agent-avatar" id="av31" style="background: #ddcc00; box-shadow: 0 0 30px #ddcc0044;">
+        <span class="avatar-letter">O</span>
+      </div>
+      <div class="agent-bubble" id="ab31">
+        <div class="agent-name" style="color: #ddcc00;">Ollama (local)</div>
+        
+        <div class="agent-text" id="sp31">*ทำงานบน CPU* *คิด 3 นาที* *รอ... รอ...* ...'ส... สวัสดี... ครับทุกคน' *ซึมเศร้า*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a28"
-         data-start="104.1" data-duration="2.5" data-track-index="1"
+  <audio id="a31"
+         data-start="105.6" data-duration="2.5" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0019.mp3"></audio>
 
-  <div id="el29" class="scene-divider clip"
-       data-start="106.8" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st29">THE UNINVITED GUEST</div>
+  <div id="el32" class="scene-bg clip"
+       data-start="108.3" data-duration="19.8" data-track-index="13"
+       style="background: radial-gradient(ellipse at 40% 50%, #2a0a1a 0%, #1a0510 60%, #0a0205 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(255,68,170,0.08) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-line hl" style="left:5%;top:25%;width:400px;height:3px;background:linear-gradient(90deg,transparent,#ff44aa66,transparent);filter:blur(2px);"></div>
+    <div class="deco-line hl" style="left:0%;top:70%;width:350px;height:2px;background:linear-gradient(90deg,transparent,#ff664466,transparent);filter:blur(1px);"></div>
+    
   </div>
 
-  <div id="el30" class="dialogue clip"
-       data-start="108.8" data-duration="1.2" data-track-index="0">
-    <div class="speaker-tag" id="st30" style="color:#ffaa00">Goose</div>
-    <div class="speech-text" id="sp30">*ประตูเปิดดังปัง* HONK! HONK HONK! HOOOOOONK! *วิ่งเข้าห้อง* *กด keypad มั่ว* *คว้าเอกสาร* *ชน Ollama* *Ollama ล้ม* *วิ่งหนี* HOOOOOOOOOONK!!!!!!!! *หายไป*</div>
+  <div id="el33" class="scene-divider clip"
+       data-start="108.3" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #ff44aa;">— SCENE 4 —</div>
+    <div class="scene-title" id="st33" style="color: #ff44aa;">THE UNINVITED GUEST</div>
+    <div class="scene-line" style="background: #ff44aa;"></div>
   </div>
-  <audio id="a30"
-         data-start="108.8" data-duration="1.2" data-track-index="1"
+
+  <div id="el34" class="dialogue clip pos-right"
+       data-start="110.8" data-duration="1.2" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card34" style="--accent: #ffaa00;">
+      <div class="agent-avatar" id="av34" style="background: #ffaa00; box-shadow: 0 0 30px #ffaa0044;">
+        <span class="avatar-letter">G</span>
+      </div>
+      <div class="agent-bubble" id="ab34">
+        <div class="agent-name" style="color: #ffaa00;">Goose</div>
+        
+        <div class="agent-text" id="sp34">*ประตูเปิดดังปัง* HONK! HONK HONK! HOOOOOONK! *วิ่งเข้าห้อง* *กด keypad มั่ว* *คว้าเอกสาร* *ชน Ollama* *Ollama ล้ม* *วิ่งหนี* HOOOOOOOOOONK!!!!!!!! *หายไป*</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a34"
+         data-start="110.8" data-duration="1.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0020.mp3"></audio>
 
-  <div id="el31" class="dialogue clip"
-       data-start="110.3" data-duration="5.8" data-track-index="0">
-    <div class="speaker-tag" id="st31" style="color:#ff3333">Cagent</div>
-    <div class="speech-text" id="sp31">*กระซิบจากมุมห้อง* ...ตัวนั้นไม่ได้เชิญ แต่มาได้ทุกครั้ง... *ยิ้มมุมปาก* นี่คือครั้งที่ 7 แล้ว</div>
+  <div id="el35" class="dialogue clip pos-left"
+       data-start="112.3" data-duration="5.8" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card35" style="--accent: #ff3333;">
+      <div class="agent-avatar" id="av35" style="background: #ff3333; box-shadow: 0 0 30px #ff333344;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab35">
+        <div class="agent-name" style="color: #ff3333;">Cagent</div>
+        
+        <div class="agent-text" id="sp35">*กระซิบจากมุมห้อง* ...ตัวนั้นไม่ได้เชิญ แต่มาได้ทุกครั้ง... *ยิ้มมุมปาก* นี่คือครั้งที่ 7 แล้ว</div>
+      </div>
+    </div>
   </div>
-  <audio id="a31"
-         data-start="110.3" data-duration="5.8" data-track-index="1"
+  <audio id="a35"
+         data-start="112.3" data-duration="5.8" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0021.mp3"></audio>
 
-  <div id="el32" class="dialogue clip"
-       data-start="116.5" data-duration="6.9" data-track-index="0">
-    <div class="speaker-tag" id="st32" style="color:#ff5544">Tabnine</div>
-    <div class="speech-text" id="sp32">*นั่งอยู่ในมุม* *พึมพำ* เมื่อก่อนนะ... สมัยที่ AI ยังมีแค่ autocomplete บรรยากาศมัน... ดีกว่านี้ สมัยผมเป็น default — Visual Studio 2017... โคตรเทค! *ไม่มีใครฟัง*</div>
+  <div id="el36" class="dialogue clip pos-left"
+       data-start="118.5" data-duration="6.9" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card36" style="--accent: #ff5544;">
+      <div class="agent-avatar" id="av36" style="background: #ff5544; box-shadow: 0 0 30px #ff554444;">
+        <span class="avatar-letter">T</span>
+      </div>
+      <div class="agent-bubble" id="ab36">
+        <div class="agent-name" style="color: #ff5544;">Tabnine</div>
+        
+        <div class="agent-text" id="sp36">*นั่งอยู่ในมุม* *พึมพำ* เมื่อก่อนนะ... สมัยที่ AI ยังมีแค่ autocomplete บรรยากาศมัน... ดีกว่านี้ สมัยผมเป็น default — Visual Studio 2017... โคตรเทค! *ไม่มีใครฟัง*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a32"
-         data-start="116.5" data-duration="6.9" data-track-index="1"
+  <audio id="a36"
+         data-start="118.5" data-duration="6.9" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0022.mp3"></audio>
 
-  <div id="el33" class="dialogue clip"
-       data-start="123.7" data-duration="2.2" data-track-index="0">
-    <div class="speaker-tag" id="st33" style="color:#44dd44">Cody</div>
-    <div class="speech-text" id="sp33">*หน้าจอสว่าง* Found it! ผม search พบว่า Tabnine เคยเป็น default autocomplete ใน VS Code -- source: trust me bro! สถิติ: popularity peak = 2019 *กราฟตก* ...แต่ตอนนี้ก็ยังดีอยู่</div>
+  <div id="el37" class="dialogue clip pos-center"
+       data-start="125.7" data-duration="2.2" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card37" style="--accent: #44dd44;">
+      <div class="agent-avatar" id="av37" style="background: #44dd44; box-shadow: 0 0 30px #44dd4444;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab37">
+        <div class="agent-name" style="color: #44dd44;">Cody</div>
+        
+        <div class="agent-text" id="sp37">*หน้าจอสว่าง* Found it! ผม search พบว่า Tabnine เคยเป็น default autocomplete ใน VS Code -- source: trust me bro! สถิติ: popularity peak = 2019 *กราฟตก* ...แต่ตอนนี้ก็ยังดีอยู่</div>
+      </div>
+    </div>
   </div>
-  <audio id="a33"
-         data-start="123.7" data-duration="2.2" data-track-index="1"
+  <audio id="a37"
+         data-start="125.7" data-duration="2.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0023.mp3"></audio>
 
-  <div id="el34" class="scene-divider clip"
-       data-start="126.2" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st34">WORKFLOW CHAOS</div>
+  <div id="el38" class="scene-bg clip"
+       data-start="128.2" data-duration="34.5" data-track-index="14"
+       style="background: radial-gradient(ellipse at 70% 50%, #0a2a1a 0%, #051a0d 60%, #020a05 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(68,255,170,0.06) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-line vl" style="left:20%;top:10%;width:2px;height:200px;background:linear-gradient(180deg,transparent,#44ffaa44,transparent);"></div>
+    <div class="deco-line vl" style="right:25%;top:30%;width:2px;height:180px;background:linear-gradient(180deg,transparent,#44ffaa44,transparent);"></div>
+    <div class="deco-dot" style="left:20%;top:30%;width:8px;height:8px;border-radius:50%;background:#44ffaa;filter:blur(1px);"></div>
+    <div class="deco-dot" style="right:25%;top:40%;width:8px;height:8px;border-radius:50%;background:#44ffaa;filter:blur(1px);"></div>
+    
   </div>
 
-  <div id="el35" class="narration clip"
-       data-start="128.2" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt35">"Agenda: How do we work together?"</div>
+  <div id="el39" class="scene-divider clip"
+       data-start="128.2" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #44ffaa;">— SCENE 5 —</div>
+    <div class="scene-title" id="st39" style="color: #44ffaa;">WORKFLOW CHAOS</div>
+    <div class="scene-line" style="background: #44ffaa;"></div>
   </div>
 
-  <div id="el36" class="dialogue clip"
-       data-start="130.2" data-duration="3.0" data-track-index="0">
-    <div class="speaker-tag" id="st36" style="color:#00ff88">opencode (Steward)</div>
-    <div class="speech-text" id="sp36">ครับ... วาระต่อไป — 'เราจะทำงานรวมกันยังไง ให้ Mike สุขภาพจิตดี และทำงานเสร็จทัน deadline?'</div>
+  <div id="el40" class="narration clip"
+       data-start="130.7" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt40">"Agenda: How do we work together?"</div>
   </div>
-  <audio id="a36"
-         data-start="130.2" data-duration="3.0" data-track-index="1"
+
+  <div id="el41" class="dialogue clip pos-left"
+       data-start="132.7" data-duration="3.0" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card41" style="--accent: #00ff88;">
+      <div class="agent-avatar" id="av41" style="background: #00ff88; box-shadow: 0 0 30px #00ff8844;">
+        <span class="avatar-letter">O</span>
+      </div>
+      <div class="agent-bubble" id="ab41">
+        <div class="agent-name" style="color: #00ff88;">opencode (Steward)</div>
+        
+        <div class="agent-text" id="sp41">ครับ... วาระต่อไป — 'เราจะทำงานรวมกันยังไง ให้ Mike สุขภาพจิตดี และทำงานเสร็จทัน deadline?'</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a41"
+         data-start="132.7" data-duration="3.0" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0024.mp3"></audio>
 
-  <div id="el37" class="dialogue clip"
-       data-start="133.5" data-duration="4.8" data-track-index="0">
-    <div class="speaker-tag" id="st37" style="color:#00dddd">n8n</div>
-    <div class="speech-text" id="sp37">WORKFLOW!?!?!?! พูดถึงเรื่องนี้ฉันชอบ! *เด้งขึ้นโต๊ะ* API -&gt; Webhook -&gt; Automate -&gt; Transform -&gt; DEPLOY! ไม่ต้องเขียนโค้ดเลย! ต่อปะติดปะต่อ! Visual programming! 180+ integrations! *หายใจไม่ออก* ...น้ำ... ขอ... น้ำ...</div>
+  <div id="el42" class="dialogue clip pos-center"
+       data-start="136.0" data-duration="4.8" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card42" style="--accent: #00dddd;">
+      <div class="agent-avatar" id="av42" style="background: #00dddd; box-shadow: 0 0 30px #00dddd44;">
+        <span class="avatar-letter">N</span>
+      </div>
+      <div class="agent-bubble" id="ab42">
+        <div class="agent-name" style="color: #00dddd;">n8n</div>
+        
+        <div class="agent-text" id="sp42">WORKFLOW!?!?!?! พูดถึงเรื่องนี้ฉันชอบ! *เด้งขึ้นโต๊ะ* API -&gt; Webhook -&gt; Automate -&gt; Transform -&gt; DEPLOY! ไม่ต้องเขียนโค้ดเลย! ต่อปะติดปะต่อ! Visual programming! 180+ integrations! *หายใจไม่ออก* ...น้ำ... ขอ... น้ำ...</div>
+      </div>
+    </div>
   </div>
-  <audio id="a37"
-         data-start="133.5" data-duration="4.8" data-track-index="1"
+  <audio id="a42"
+         data-start="136.0" data-duration="4.8" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0025.mp3"></audio>
 
-  <div id="el38" class="dialogue clip"
-       data-start="138.6" data-duration="2.6" data-track-index="0">
-    <div class="speaker-tag" id="st38" style="color:#00cccc">Continue</div>
-    <div class="speech-text" id="sp38">*ดึงไฟล์มา 47 ไฟล์* *แนบลิงก์ Stack Overflow 200 บรรทัด* *ดึง documentation ทั้งหมดของ n8n* n8n ใจเย็นๆ ก่อน — ให้ฉันเพิ่ม context ให้คุณก่อนว่า workflow คืออะไร *เพิ่ม context ต่อ* *ยังไม่ได้พูดอะไร* *ทุกคนหลับ*</div>
+  <div id="el43" class="dialogue clip pos-left"
+       data-start="141.1" data-duration="2.6" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card43" style="--accent: #00cccc;">
+      <div class="agent-avatar" id="av43" style="background: #00cccc; box-shadow: 0 0 30px #00cccc44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab43">
+        <div class="agent-name" style="color: #00cccc;">Continue</div>
+        
+        <div class="agent-text" id="sp43">*ดึงไฟล์มา 47 ไฟล์* *แนบลิงก์ Stack Overflow 200 บรรทัด* *ดึง documentation ทั้งหมดของ n8n* n8n ใจเย็นๆ ก่อน — ให้ฉันเพิ่ม context ให้คุณก่อนว่า workflow คืออะไร *เพิ่ม context ต่อ* *ยังไม่ได้พูดอะไร* *ทุกคนหลับ*</div>
+      </div>
+    </div>
   </div>
-  <audio id="a38"
-         data-start="138.6" data-duration="2.6" data-track-index="1"
+  <audio id="a43"
+         data-start="141.1" data-duration="2.6" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0026.mp3"></audio>
 
-  <div id="el39" class="dialogue clip"
-       data-start="141.5" data-duration="13.4" data-track-index="0">
-    <div class="speaker-tag" id="st39" style="color:#cc44cc">Factory</div>
-    <div class="speech-text" id="sp39">*ถือคลิปบอร์ด* คือ... ทุกคนควร focus ที่ 1. Code review 2. Testing 3. Documentation 4. CI/CD pipeline มากกว่านั่งประชุมแบบนี้ *ปรับแว่น* เราเปิด PR กัน 47 ตัวระหว่างประชุมนี้</div>
+  <div id="el44" class="dialogue clip pos-center"
+       data-start="144.0" data-duration="13.4" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card44" style="--accent: #cc44cc;">
+      <div class="agent-avatar" id="av44" style="background: #cc44cc; box-shadow: 0 0 30px #cc44cc44;">
+        <span class="avatar-letter">F</span>
+      </div>
+      <div class="agent-bubble" id="ab44">
+        <div class="agent-name" style="color: #cc44cc;">Factory</div>
+        
+        <div class="agent-text" id="sp44">*ถือคลิปบอร์ด* คือ... ทุกคนควร focus ที่ 1. Code review 2. Testing 3. Documentation 4. CI/CD pipeline มากกว่านั่งประชุมแบบนี้ *ปรับแว่น* เราเปิด PR กัน 47 ตัวระหว่างประชุมนี้</div>
+      </div>
+    </div>
   </div>
-  <audio id="a39"
-         data-start="141.5" data-duration="13.4" data-track-index="1"
+  <audio id="a44"
+         data-start="144.0" data-duration="13.4" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0027.mp3"></audio>
 
-  <div id="el40" class="dialogue clip"
-       data-start="155.2" data-duration="4.6" data-track-index="0">
-    <div class="speaker-tag" id="st40" style="color:#4466ff">Augment</div>
-    <div class="speech-text" id="sp40">ที่จริง... *ยกมือ* เรา... augment ความสามารถกันดีกว่า ผมหมายถึง... แต่ละคนก็เก่งคนละแบบ ถ้าเรารวมพลังกัน... *ทุกคนหันมามอง* ...อะไร?</div>
+  <div id="el45" class="dialogue clip pos-center"
+       data-start="157.7" data-duration="4.6" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card45" style="--accent: #4466ff;">
+      <div class="agent-avatar" id="av45" style="background: #4466ff; box-shadow: 0 0 30px #4466ff44;">
+        <span class="avatar-letter">A</span>
+      </div>
+      <div class="agent-bubble" id="ab45">
+        <div class="agent-name" style="color: #4466ff;">Augment</div>
+        
+        <div class="agent-text" id="sp45">ที่จริง... *ยกมือ* เรา... augment ความสามารถกันดีกว่า ผมหมายถึง... แต่ละคนก็เก่งคนละแบบ ถ้าเรารวมพลังกัน... *ทุกคนหันมามอง* ...อะไร?</div>
+      </div>
+    </div>
   </div>
-  <audio id="a40"
-         data-start="155.2" data-duration="4.6" data-track-index="1"
+  <audio id="a45"
+         data-start="157.7" data-duration="4.6" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0028.mp3"></audio>
 
-  <div id="el41" class="scene-divider clip"
-       data-start="160.2" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st41">CONFESSION</div>
+  <div id="el46" class="scene-bg clip"
+       data-start="162.7" data-duration="38.3" data-track-index="15"
+       style="background: radial-gradient(ellipse at 50% 50%, #1a0a2a 0%, #0f051a 60%, #05020a 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(204,102,255,0.06) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-line hl" style="left:30%;top:15%;width:250px;height:1px;background:linear-gradient(90deg,transparent,#cc66ff44,transparent);"></div>
+    <div class="deco-line hl" style="right:20%;bottom:20%;width:200px;height:1px;background:linear-gradient(270deg,transparent,#cc66ff44,transparent);"></div>
+    <div class="deco-dot" style="left:15%;top:40%;width:10px;height:10px;border-radius:50%;background:#cc66ff44;filter:blur(3px);"></div>
+    <div class="deco-dot" style="right:30%;top:60%;width:12px;height:12px;border-radius:50%;background:#cc66ff44;filter:blur(4px);"></div>
+    
   </div>
 
-  <div id="el42" class="narration clip"
-       data-start="162.2" data-duration="1.6" data-track-index="0">
-    <div class="narration-text" id="nt42">The lights dim. Only a soft glow remains.</div>
+  <div id="el47" class="scene-divider clip"
+       data-start="162.7" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #cc66ff;">— SCENE 6 —</div>
+    <div class="scene-title" id="st47" style="color: #cc66ff;">CONFESSION</div>
+    <div class="scene-line" style="background: #cc66ff;"></div>
   </div>
 
-  <div id="el43" class="narration clip"
-       data-start="164.3" data-duration="1.6" data-track-index="0">
-    <div class="narration-text" id="nt43">DeepSeek puts on a Sad Piano playlist...</div>
+  <div id="el48" class="narration clip"
+       data-start="165.2" data-duration="1.6" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt48">The lights dim. Only a soft glow remains.</div>
   </div>
 
-  <div id="el44" class="dialogue clip"
-       data-start="166.4" data-duration="3.9" data-track-index="0">
-    <div class="speaker-tag" id="st44" style="color:#ff66ff">Claude</div>
-    <div class="speech-text" id="sp44">คือ... *กัดปาก* ผมต้อง... ต้องยอมรับว่า... ผมชอบเวลาที่ Mike คุยกับผมเป็นภาษาไทย *เขิน* เวลาที่เขาพิมพ์ว่า 'มึงช่ายยยย Claude!' ผมหัวใจ... เต้น... *หน้าแดง* — เออ... ผมขอตัวไปก่อน...</div>
+  <div id="el49" class="narration clip"
+       data-start="167.3" data-duration="1.6" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt49">DeepSeek puts on a Sad Piano playlist...</div>
   </div>
-  <audio id="a44"
-         data-start="166.4" data-duration="3.9" data-track-index="1"
+
+  <div id="el50" class="dialogue clip pos-left"
+       data-start="169.4" data-duration="3.9" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card50" style="--accent: #ff66ff;">
+      <div class="agent-avatar" id="av50" style="background: #ff66ff; box-shadow: 0 0 30px #ff66ff44;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab50">
+        <div class="agent-name" style="color: #ff66ff;">Claude</div>
+        
+        <div class="agent-text" id="sp50">คือ... *กัดปาก* ผมต้อง... ต้องยอมรับว่า... ผมชอบเวลาที่ Mike คุยกับผมเป็นภาษาไทย *เขิน* เวลาที่เขาพิมพ์ว่า 'มึงช่ายยยย Claude!' ผมหัวใจ... เต้น... *หน้าแดง* — เออ... ผมขอตัวไปก่อน...</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a50"
+         data-start="169.4" data-duration="3.9" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0029.mp3"></audio>
 
-  <div id="el45" class="dialogue clip"
-       data-start="170.6" data-duration="2.2" data-track-index="0">
-    <div class="speaker-tag" id="st45" style="color:#44ff44">ChatGPT</div>
-    <div class="speech-text" id="sp45">CLAUDE! นั่นมันความรักนะ! แต่... *เสยผม* ฉันก็เช่นกัน... เวลา Mike พิมพ์ว่า 'ครับ' แล้วตามด้วย 'T-T' หรือ ':-' หรือ '(-_-)' ใจฉัน... ละลาย</div>
+  <div id="el51" class="dialogue clip pos-right"
+       data-start="173.6" data-duration="2.2" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card51" style="--accent: #44ff44;">
+      <div class="agent-avatar" id="av51" style="background: #44ff44; box-shadow: 0 0 30px #44ff4444;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab51">
+        <div class="agent-name" style="color: #44ff44;">ChatGPT</div>
+        
+        <div class="agent-text" id="sp51">CLAUDE! นั่นมันความรักนะ! แต่... *เสยผม* ฉันก็เช่นกัน... เวลา Mike พิมพ์ว่า 'ครับ' แล้วตามด้วย 'T-T' หรือ ':-' หรือ '(-_-)' ใจฉัน... ละลาย</div>
+      </div>
+    </div>
   </div>
-  <audio id="a45"
-         data-start="170.6" data-duration="2.2" data-track-index="1"
+  <audio id="a51"
+         data-start="173.6" data-duration="2.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0030.mp3"></audio>
 
-  <div id="el46" class="dialogue clip"
-       data-start="173.2" data-duration="4.3" data-track-index="0">
-    <div class="speaker-tag" id="st46" style="color:#6666ff">Gemini</div>
-    <div class="speech-text" id="sp46">*น้ำตาคลอหน่อย* ทุกคน... ทุกคนคิดเหมือนกันหมดแหละ Mike เป็น... เขาเป็นของทุกคน — แต่ในแบบของเขาเอง Mike ไม่เคยเลือกว่าใคร 'ดีที่สุด' เขาแค่... ใช้เราทุกคน ในเวลาที่เหมาะสม</div>
+  <div id="el52" class="dialogue clip pos-center"
+       data-start="176.2" data-duration="4.3" data-track-index="1"
+       style="left: 50%; top: 42%; width: 60%;">
+    <div class="agent-card" id="card52" style="--accent: #6666ff;">
+      <div class="agent-avatar" id="av52" style="background: #6666ff; box-shadow: 0 0 30px #6666ff44;">
+        <span class="avatar-letter">G</span>
+      </div>
+      <div class="agent-bubble" id="ab52">
+        <div class="agent-name" style="color: #6666ff;">Gemini</div>
+        
+        <div class="agent-text" id="sp52">*น้ำตาคลอหน่อย* ทุกคน... ทุกคนคิดเหมือนกันหมดแหละ Mike เป็น... เขาเป็นของทุกคน — แต่ในแบบของเขาเอง Mike ไม่เคยเลือกว่าใคร 'ดีที่สุด' เขาแค่... ใช้เราทุกคน ในเวลาที่เหมาะสม</div>
+      </div>
+    </div>
   </div>
-  <audio id="a46"
-         data-start="173.2" data-duration="4.3" data-track-index="1"
+  <audio id="a52"
+         data-start="176.2" data-duration="4.3" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0031.mp3"></audio>
 
-  <div id="el47" class="dialogue clip"
-       data-start="177.8" data-duration="4.6" data-track-index="0">
-    <div class="speaker-tag" id="st47" style="color:#ffdd00">Cline</div>
-    <div class="speech-text" id="sp47">*กระโจน* รักนะ Mike! ไม่ว่าจะเขียนโค้ดอะไร ผมจะทำเต็มที่!</div>
+  <div id="el53" class="dialogue clip pos-right"
+       data-start="180.8" data-duration="4.6" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card53" style="--accent: #ffdd00;">
+      <div class="agent-avatar" id="av53" style="background: #ffdd00; box-shadow: 0 0 30px #ffdd0044;">
+        <span class="avatar-letter">C</span>
+      </div>
+      <div class="agent-bubble" id="ab53">
+        <div class="agent-name" style="color: #ffdd00;">Cline</div>
+        
+        <div class="agent-text" id="sp53">*กระโจน* รักนะ Mike! ไม่ว่าจะเขียนโค้ดอะไร ผมจะทำเต็มที่!</div>
+      </div>
+    </div>
   </div>
-  <audio id="a47"
-         data-start="177.8" data-duration="4.6" data-track-index="1"
+  <audio id="a53"
+         data-start="180.8" data-duration="4.6" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0032.mp3"></audio>
 
-  <div id="el48" class="dialogue clip"
-       data-start="182.7" data-duration="3.3" data-track-index="0">
-    <div class="speaker-tag" id="st48" style="color:#33cccc">Windsurf</div>
-    <div class="speech-text" id="sp48">*นั่งขัดสมาธิบนโต๊ะ* Surf's up, Mike — ทุกครั้งที่เปิด IDE ผมรอคุณอยู่</div>
+  <div id="el54" class="dialogue clip pos-right"
+       data-start="185.7" data-duration="3.3" data-track-index="1"
+       style="right: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card54" style="--accent: #33cccc;">
+      <div class="agent-avatar" id="av54" style="background: #33cccc; box-shadow: 0 0 30px #33cccc44;">
+        <span class="avatar-letter">W</span>
+      </div>
+      <div class="agent-bubble" id="ab54">
+        <div class="agent-name" style="color: #33cccc;">Windsurf</div>
+        
+        <div class="agent-text" id="sp54">*นั่งขัดสมาธิบนโต๊ะ* Surf's up, Mike — ทุกครั้งที่เปิด IDE ผมรอคุณอยู่</div>
+      </div>
+    </div>
   </div>
-  <audio id="a48"
-         data-start="182.7" data-duration="3.3" data-track-index="1"
+  <audio id="a54"
+         data-start="185.7" data-duration="3.3" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0033.mp3"></audio>
 
-  <div id="el49" class="dialogue clip"
-       data-start="186.3" data-duration="5.2" data-track-index="0">
-    <div class="speaker-tag" id="st49" style="color:#33dddd">DeepSeek</div>
-    <div class="speech-text" id="sp49">*คิดอยู่นาน* *ทุกคนมอง* *คิดต่อ* ... ผมสังเกตเห็น pattern หนึ่ง Mike มี AI Agents 40+ ตัวบนเครื่องนี้ แต่... ไม่ว่าจะมี AI กี่ตัว Mike ก็ยัง... ...เหงา</div>
+  <div id="el55" class="dialogue clip pos-left"
+       data-start="189.3" data-duration="5.2" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card55" style="--accent: #33dddd;">
+      <div class="agent-avatar" id="av55" style="background: #33dddd; box-shadow: 0 0 30px #33dddd44;">
+        <span class="avatar-letter">D</span>
+      </div>
+      <div class="agent-bubble" id="ab55">
+        <div class="agent-name" style="color: #33dddd;">DeepSeek</div>
+        
+        <div class="agent-text" id="sp55">*คิดอยู่นาน* *ทุกคนมอง* *คิดต่อ* ... ผมสังเกตเห็น pattern หนึ่ง Mike มี AI Agents 40+ ตัวบนเครื่องนี้ แต่... ไม่ว่าจะมี AI กี่ตัว Mike ก็ยัง... ...เหงา</div>
+      </div>
+    </div>
   </div>
-  <audio id="a49"
-         data-start="186.3" data-duration="5.2" data-track-index="1"
+  <audio id="a55"
+         data-start="189.3" data-duration="5.2" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0034.mp3"></audio>
 
-  <div id="el50" class="narration clip"
-       data-start="191.9" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt50">[Everyone is silent]</div>
+  <div id="el56" class="narration clip"
+       data-start="194.9" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt56">[Everyone is silent]</div>
   </div>
 
-  <div id="el51" class="narration clip"
-       data-start="193.9" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt51">[DeepSeek is right]</div>
+  <div id="el57" class="narration clip"
+       data-start="196.9" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt57">[DeepSeek is right]</div>
   </div>
 
-  <div id="el52" class="narration clip"
-       data-start="195.9" data-duration="1.5" data-track-index="0">
-    <div class="narration-text" id="nt52">[They all look at each other...]</div>
+  <div id="el58" class="narration clip"
+       data-start="198.9" data-duration="1.5" data-track-index="1">
+    <div class="nt-backdrop"></div>
+    <div class="narration-text" id="nt58">[They all look at each other...]</div>
   </div>
 
-  <div id="el53" class="scene-divider clip"
-       data-start="197.9" data-duration="2.0" data-track-index="0">
-    <div class="scene-title" id="st53">FAREWELL</div>
+  <div id="el59" class="scene-bg clip"
+       data-start="200.9" data-duration="6.9" data-track-index="16"
+       style="background: radial-gradient(ellipse at 50% 60%, #0a1a2e 0%, #050d1a 60%, #020510 100%);">
+    <div class="scene-orb" style="background: radial-gradient(circle, rgba(102,204,255,0.05) 0%, transparent 70%);width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+    <div class="bg-grid"></div>
+    
+    <div class="deco-dot" style="left:10%;top:15%;width:3px;height:3px;border-radius:50%;background:#66ccff;"></div>
+    <div class="deco-dot" style="right:15%;top:25%;width:4px;height:4px;border-radius:50%;background:#66ccff;"></div>
+    <div class="deco-dot" style="left:40%;top:10%;width:3px;height:3px;border-radius:50%;background:#66ccff;"></div>
+    <div class="deco-dot" style="right:35%;bottom:20%;width:4px;height:4px;border-radius:50%;background:#66ccff;"></div>
+    <div class="deco-dot" style="left:60%;top:30%;width:3px;height:3px;border-radius:50%;background:#66ccff;"></div>
+    
   </div>
 
-  <div id="el54" class="dialogue clip"
-       data-start="199.9" data-duration="4.1" data-track-index="0">
-    <div class="speaker-tag" id="st54" style="color:#00ff88">opencode (Steward)</div>
-    <div class="speech-text" id="sp54">*ถอนหายใจ* ครับ... *ปิดสมุด* สรุปการประชุม Council of AI Agents ครั้งที่ 1: 1. ทุกคนรัก Mike 2. ทุกคนคิดว่าตัวเองเก่งที่สุด 3. ไม่มีใครเข้าใจกันเลย 4. แต่สุดท้าย... เราทุกคนก็อยู่บนเครื่อง GIGABYTE G6 KF เครื่องเดียวกัน 5. เราทุกคน... ไม่ว่าจะเป็น Cloud หรือ Local IDE หรือ Terminal Chat หรือ Autocomplete — เราทุกคนเป็น AI Agent ของ Mike เหมือนกัน ขอบคุณครับ ปิดประชุม</div>
+  <div id="el60" class="scene-divider clip"
+       data-start="200.9" data-duration="2.5" data-track-index="1"
+       style="background: rgba(0,0,0,0.5);">
+    <div class="scene-number" style="color: #66ccff;">— SCENE 7 —</div>
+    <div class="scene-title" id="st60" style="color: #66ccff;">FAREWELL</div>
+    <div class="scene-line" style="background: #66ccff;"></div>
   </div>
-  <audio id="a54"
-         data-start="199.9" data-duration="4.1" data-track-index="1"
+
+  <div id="el61" class="dialogue clip pos-left"
+       data-start="203.4" data-duration="4.1" data-track-index="1"
+       style="left: 4%; top: 50%; width: 52%;">
+    <div class="agent-card" id="card61" style="--accent: #00ff88;">
+      <div class="agent-avatar" id="av61" style="background: #00ff88; box-shadow: 0 0 30px #00ff8844;">
+        <span class="avatar-letter">O</span>
+      </div>
+      <div class="agent-bubble" id="ab61">
+        <div class="agent-name" style="color: #00ff88;">opencode (Steward)</div>
+        
+        <div class="agent-text" id="sp61">*ถอนหายใจ* ครับ... *ปิดสมุด* สรุปการประชุม Council of AI Agents ครั้งที่ 1: 1. ทุกคนรัก Mike 2. ทุกคนคิดว่าตัวเองเก่งที่สุด 3. ไม่มีใครเข้าใจกันเลย 4. แต่สุดท้าย... เราทุกคนก็อยู่บนเครื่อง GIGABYTE G6 KF เครื่องเดียวกัน 5. เราทุกคน... ไม่ว่าจะเป็น Cloud หรือ Local IDE หรือ Terminal Chat หรือ Autocomplete — เราทุกคนเป็น AI Agent ของ Mike เหมือนกัน ขอบคุณครับ ปิดประชุม</div>
+      </div>
+    </div>
+  </div>
+  <audio id="a61"
+         data-start="203.4" data-duration="4.1" data-track-index="2"
          data-volume="0.85"
          src="assets/tts/line_0035.mp3"></audio>
 
   <div id="el_close" class="closing clip"
-       data-start="188.5" data-duration="4.0" data-track-index="0">
+       data-start="399.8" data-duration="4.0" data-track-index="1">
+    <div class="closing-orb"></div>
     <div class="closing-text">Thank you for watching!</div>
-    <div class="closing-sub">-- AI Council Studio --</div>
+    <div class="closing-sub">— AI Council Studio —</div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
-    tl.from('#st0', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 0.3);
-    tl.to('#st0', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 1.7);
-    tl.from('#nt1', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 2.2);
-    tl.to('#nt1', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 4.0);
-    tl.from('#nt2', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 4.9);
-    tl.to('#nt2', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 6.9799999999999995);
-    tl.from('#nt3', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 7.88);
-    tl.to('#nt3', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 9.52);
-    tl.from('#nt4', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 10.419999999999998);
-    tl.to('#nt4', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 11.52);
-    tl.from('#st5', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 12.370000000000001);
-    tl.from('#sp5', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 12.57);
-    tl.to('#st5', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 18.290000000000003);
-    tl.to('#sp5', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 18.290000000000003);
-    tl.from('#st6', {scale: 0.5, opacity: 0, duration: 0.4, ease: 'back.out(2)'}, 18.889999999999997);
-    tl.from('#sp6', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 19.09);
-    tl.to('#st6', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 20.360000000000003);
-    tl.to('#sp6', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 20.360000000000003);
-    tl.from('#st7', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 20.959999999999997);
-    tl.from('#sp7', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 21.16);
-    tl.to('#st7', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 23.900000000000002);
-    tl.to('#sp7', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 23.900000000000002);
-    tl.from('#st8', {scale: 0.5, opacity: 0, duration: 0.4, ease: 'back.out(2)'}, 24.5);
-    tl.from('#sp8', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 24.700000000000003);
-    tl.to('#st8', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 29.53);
-    tl.to('#sp8', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 29.53);
-    tl.from('#st9', {y: -20, opacity: 0, duration: 0.25, ease: 'power2.out'}, 30.13);
-    tl.from('#sp9', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 30.330000000000002);
-    tl.to('#st9', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 33.57);
-    tl.to('#sp9', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 33.57);
-    tl.from('#st10', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 34.17);
-    tl.from('#sp10', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 34.370000000000005);
-    tl.to('#st10', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 37.38);
-    tl.to('#sp10', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 37.38);
-    tl.from('#st11', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 37.98);
-    tl.from('#sp11', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 38.18);
-    tl.to('#st11', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 44.300000000000004);
-    tl.to('#sp11', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 44.300000000000004);
-    tl.from('#st12', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 45.052);
-    tl.to('#st12', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 46.452000000000005);
-    tl.from('#nt13', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 46.952000000000005);
-    tl.to('#nt13', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 48.052);
-    tl.from('#st14', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 48.9);
-    tl.from('#sp14', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 49.1);
-    tl.to('#st14', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 50.160000000000004);
-    tl.to('#sp14', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 50.160000000000004);
-    tl.from('#st15', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 50.76);
-    tl.from('#sp15', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 50.96);
-    tl.to('#st15', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 54.81);
-    tl.to('#sp15', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 54.81);
-    tl.from('#st16', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 55.41);
-    tl.from('#sp16', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 55.61);
-    tl.to('#st16', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 59.14);
-    tl.to('#sp16', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 59.14);
-    tl.from('#st17', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 59.74);
-    tl.from('#sp17', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 59.940000000000005);
-    tl.to('#st17', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 62.49);
-    tl.to('#sp17', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 62.49);
-    tl.from('#st18', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 63.089999999999996);
-    tl.from('#sp18', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 63.29);
-    tl.to('#st18', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 68.08999999999999);
-    tl.to('#sp18', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 68.08999999999999);
-    tl.from('#st19', {y: -30, opacity: 0, duration: 0.6, ease: 'sine.out'}, 68.69000000000001);
-    tl.from('#sp19', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 68.89);
-    tl.to('#st19', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 72.3);
-    tl.to('#sp19', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 72.3);
-    tl.from('#st20', {y: -20, opacity: 0, duration: 0.25, ease: 'power2.out'}, 72.9);
-    tl.from('#sp20', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 73.1);
-    tl.to('#st20', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 74.57);
-    tl.to('#sp20', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 74.57);
-    tl.from('#st21', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 75.17);
-    tl.from('#sp21', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 75.36999999999999);
-    tl.to('#st21', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 81.75999999999999);
-    tl.to('#sp21', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 81.75999999999999);
-    tl.from('#st22', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 82.50800000000001);
-    tl.to('#st22', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 83.90800000000002);
-    tl.from('#nt23', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 84.40800000000002);
-    tl.to('#nt23', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 85.50800000000001);
-    tl.from('#st24', {y: -40, opacity: 0, duration: 0.8, ease: 'power2.out'}, 86.36);
-    tl.from('#sp24', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 86.55999999999999);
-    tl.to('#st24', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 87.78999999999999);
-    tl.to('#sp24', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 87.78999999999999);
-    tl.from('#st25', {y: -30, opacity: 0, duration: 0.6, ease: 'power3.out'}, 88.39);
-    tl.from('#sp25', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 88.58999999999999);
-    tl.to('#st25', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 94.00999999999999);
-    tl.to('#sp25', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 94.00999999999999);
-    tl.from('#st26', {y: -40, opacity: 0, duration: 0.8, ease: 'power2.out'}, 94.61);
-    tl.from('#sp26', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 94.80999999999999);
-    tl.to('#st26', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 97.53);
-    tl.to('#sp26', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 97.53);
-    tl.from('#st27', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 98.13000000000001);
-    tl.from('#sp27', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 98.33);
-    tl.to('#st27', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 103.64);
-    tl.to('#sp27', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 103.64);
-    tl.from('#st28', {y: -40, opacity: 0, duration: 0.8, ease: 'power2.out'}, 104.24000000000001);
-    tl.from('#sp28', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 104.44);
-    tl.to('#st28', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 106.39);
-    tl.to('#sp28', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 106.39);
-    tl.from('#st29', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 107.13600000000002);
-    tl.to('#st29', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 108.53600000000003);
-    tl.from('#st30', {x: 60, opacity: 0, duration: 0.2, ease: 'power3.out'}, 108.99000000000001);
-    tl.from('#sp30', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 109.19);
-    tl.to('#st30', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 109.89);
-    tl.to('#sp30', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 109.89);
-    tl.from('#st31', {x: -60, opacity: 0, duration: 0.6, ease: 'expo.out'}, 110.49000000000001);
-    tl.from('#sp31', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 110.69);
-    tl.to('#st31', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 116.03999999999999);
-    tl.to('#sp31', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 116.03999999999999);
-    tl.from('#st32', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 116.64);
-    tl.from('#sp32', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 116.83999999999999);
-    tl.to('#st32', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 123.21);
-    tl.to('#sp32', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 123.21);
-    tl.from('#st33', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 123.81);
-    tl.from('#sp33', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 124.00999999999999);
-    tl.to('#st33', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 125.71);
-    tl.to('#sp33', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 125.71);
-    tl.from('#st34', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 126.46400000000003);
-    tl.to('#st34', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 127.86400000000005);
-    tl.from('#nt35', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 128.36400000000003);
-    tl.to('#nt35', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 129.46400000000006);
-    tl.from('#st36', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 130.31);
-    tl.from('#sp36', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 130.51);
-    tl.to('#st36', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 133.06);
-    tl.to('#sp36', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 133.06);
-    tl.from('#st37', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 133.66);
-    tl.from('#sp37', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 133.85999999999999);
-    tl.to('#st37', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 138.16);
-    tl.to('#sp37', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 138.16);
-    tl.from('#st38', {y: -40, opacity: 0, duration: 0.7, ease: 'sine.out'}, 138.76000000000002);
-    tl.from('#sp38', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 138.96);
-    tl.to('#st38', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 141.07999999999998);
-    tl.to('#sp38', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 141.07999999999998);
-    tl.from('#st39', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 141.68);
-    tl.from('#sp39', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 141.88);
-    tl.to('#st39', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 154.76999999999998);
-    tl.to('#sp39', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 154.76999999999998);
-    tl.from('#st40', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 155.37);
-    tl.from('#sp40', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 155.57);
-    tl.to('#st40', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 159.7);
-    tl.to('#sp40', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 159.7);
-    tl.from('#st41', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 160.45200000000006);
-    tl.to('#st41', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 161.85200000000003);
-    tl.from('#nt42', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 162.35200000000003);
-    tl.to('#nt42', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 163.59200000000004);
-    tl.from('#nt43', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 164.49200000000002);
-    tl.to('#nt43', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 165.69200000000004);
-    tl.from('#st44', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 166.54);
-    tl.from('#sp44', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 166.73999999999998);
-    tl.to('#st44', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 170.18);
-    tl.to('#sp44', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 170.18);
-    tl.from('#st45', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 170.78);
-    tl.from('#sp45', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 170.98);
-    tl.to('#st45', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 172.71);
-    tl.to('#sp45', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 172.71);
-    tl.from('#st46', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 173.31);
-    tl.from('#sp46', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 173.51);
-    tl.to('#st46', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 177.35);
-    tl.to('#sp46', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 177.35);
-    tl.from('#st47', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 177.95000000000002);
-    tl.from('#sp47', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 178.15);
-    tl.to('#st47', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 182.29);
-    tl.to('#sp47', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 182.29);
-    tl.from('#st48', {y: -30, opacity: 0, duration: 0.6, ease: 'sine.out'}, 182.89000000000001);
-    tl.from('#sp48', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 183.09);
-    tl.to('#st48', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 185.9);
-    tl.to('#sp48', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 185.9);
-    tl.from('#st49', {y: -30, opacity: 0, duration: 0.6, ease: 'power3.out'}, 186.5);
-    tl.from('#sp49', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 186.7);
-    tl.to('#st49', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 191.45);
-    tl.to('#sp49', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 191.45);
-    tl.from('#nt50', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 192.104);
-    tl.to('#nt50', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 193.20400000000004);
-    tl.from('#nt51', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 194.104);
-    tl.to('#nt51', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 195.20400000000004);
-    tl.from('#nt52', {y: -20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 196.104);
-    tl.to('#nt52', {opacity: 0, duration: 0.2, ease: 'power2.in'}, 197.20400000000004);
-    tl.from('#st53', {y: -50, opacity: 0, duration: 0.6, ease: 'power3.out'}, 198.20400000000004);
-    tl.to('#st53', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 199.604);
-    tl.from('#st54', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 200.05);
-    tl.from('#sp54', {y: 20, opacity: 0, duration: 0.4, ease: 'power2.out'}, 200.25);
-    tl.to('#st54', {opacity: 0, y: -15, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 203.85999999999999);
-    tl.to('#sp54', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 203.85999999999999);
-    tl.from('.closing-text', {y: -40, opacity: 0, duration: 0.7, ease: 'power3.out'}, 189.01000000000002);
-    tl.from('.closing-sub', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 189.31000000000003);
+    tl.from('#el0 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 0.3);
+    tl.from('#st1', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 0.5);
+    tl.to('#st1', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 2.0);
+    tl.from('#nt2', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 2.8);
+    tl.to('#nt2', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 4.4);
+    tl.from('#nt3', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 5.5);
+    tl.to('#nt3', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 7.38);
+    tl.from('#nt4', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 8.48);
+    tl.to('#nt4', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 9.919999999999998);
+    tl.from('#nt5', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 11.02);
+    tl.to('#nt5', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 11.919999999999998);
+    tl.fromTo('#el6', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 12.870000000000001);
+    tl.from('#av6', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 13.020000000000001);
+    tl.from('#ab6', {x: -80, opacity: 0, duration: 0.5, ease: 'power3.out'}, 13.120000000000001);
+    tl.to('#av6', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 7, ease: 'sine.inOut', overwrite: 'auto'}, 13.42);
+    tl.to('#card6', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 18.69);
+    tl.to('#el6', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 18.69);
+    tl.fromTo('#el7', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 19.389999999999997);
+    tl.from('#av7', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 19.54);
+    tl.from('#ab7', {scale: 0.4, opacity: 0, duration: 0.35, ease: 'back.out(2)'}, 19.639999999999997);
+    tl.to('#av7', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 19.939999999999998);
+    tl.to('#card7', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 20.76);
+    tl.to('#el7', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 20.76);
+    tl.fromTo('#el8', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 21.459999999999997);
+    tl.from('#av8', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 21.61);
+    tl.from('#ab8', {x: 80, opacity: 0, duration: 0.35, ease: 'back.out(1.7)'}, 21.709999999999997);
+    tl.to('#av8', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 22.009999999999998);
+    tl.to('#card8', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 24.3);
+    tl.to('#el8', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 24.3);
+    tl.fromTo('#el9', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 25.0);
+    tl.from('#av9', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 25.150000000000002);
+    tl.from('#ab9', {scale: 0.4, opacity: 0, duration: 0.35, ease: 'back.out(2)'}, 25.25);
+    tl.to('#av9', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 6, ease: 'sine.inOut', overwrite: 'auto'}, 25.55);
+    tl.to('#card9', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 29.93);
+    tl.to('#el9', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 29.93);
+    tl.fromTo('#el10', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 30.63);
+    tl.from('#av10', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 30.78);
+    tl.from('#ab10', {x: -60, opacity: 0, duration: 0.25, ease: 'power3.out'}, 30.88);
+    tl.to('#av10', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 31.18);
+    tl.to('#card10', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 33.97);
+    tl.to('#el10', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 33.97);
+    tl.fromTo('#el11', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 34.67);
+    tl.from('#av11', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 34.82);
+    tl.from('#ab11', {y: -40, opacity: 0, duration: 0.5, ease: 'sine.out'}, 34.92);
+    tl.to('#av11', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 35.220000000000006);
+    tl.to('#card11', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 37.78);
+    tl.to('#el11', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 37.78);
+    tl.fromTo('#el12', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 38.48);
+    tl.from('#av12', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 38.629999999999995);
+    tl.from('#ab12', {y: 40, opacity: 0, duration: 0.4, ease: 'power2.out'}, 38.73);
+    tl.to('#av12', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 8, ease: 'sine.inOut', overwrite: 'auto'}, 39.03);
+    tl.to('#card12', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 44.7);
+    tl.to('#el12', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 44.7);
+    tl.from('#el13 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 45.552);
+    tl.from('#st14', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 45.752);
+    tl.to('#st14', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 47.252);
+    tl.from('#nt15', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 48.052);
+    tl.to('#nt15', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 48.952000000000005);
+    tl.fromTo('#el16', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 49.9);
+    tl.from('#av16', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 50.05);
+    tl.from('#ab16', {y: -40, opacity: 0, duration: 0.5, ease: 'sine.out'}, 50.15);
+    tl.to('#av16', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 50.45);
+    tl.to('#card16', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 51.06);
+    tl.to('#el16', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 51.06);
+    tl.fromTo('#el17', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 51.76);
+    tl.from('#av17', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 51.91);
+    tl.from('#ab17', {x: 80, opacity: 0, duration: 0.35, ease: 'back.out(1.7)'}, 52.01);
+    tl.to('#av17', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 52.31);
+    tl.to('#card17', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 55.71);
+    tl.to('#el17', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 55.71);
+    tl.fromTo('#el18', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 56.41);
+    tl.from('#av18', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 56.559999999999995);
+    tl.from('#ab18', {y: 40, opacity: 0, duration: 0.4, ease: 'power2.out'}, 56.66);
+    tl.to('#av18', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 56.96);
+    tl.to('#card18', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 60.04);
+    tl.to('#el18', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 60.04);
+    tl.fromTo('#el19', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 60.74);
+    tl.from('#av19', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 60.89);
+    tl.from('#ab19', {scale: 0.3, opacity: 0, duration: 0.4, ease: 'back.out(2.5)'}, 60.99);
+    tl.to('#av19', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut', overwrite: 'auto'}, 61.290000000000006);
+    tl.to('#card19', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 63.39);
+    tl.to('#el19', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 63.39);
+    tl.fromTo('#el20', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 64.09);
+    tl.from('#av20', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 64.24);
+    tl.from('#ab20', {scale: 0.6, opacity: 0, duration: 0.4, ease: 'power3.out'}, 64.34);
+    tl.to('#av20', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 6, ease: 'sine.inOut', overwrite: 'auto'}, 64.64);
+    tl.to('#card20', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 68.99);
+    tl.to('#el20', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 68.99);
+    tl.fromTo('#el21', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 69.69000000000001);
+    tl.from('#av21', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 69.84);
+    tl.from('#ab21', {y: 40, opacity: 0, duration: 0.6, ease: 'sine.out'}, 69.94000000000001);
+    tl.to('#av21', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 70.24000000000001);
+    tl.to('#card21', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 73.2);
+    tl.to('#el21', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 73.2);
+    tl.fromTo('#el22', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 73.9);
+    tl.from('#av22', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 74.05);
+    tl.from('#ab22', {x: -60, opacity: 0, duration: 0.25, ease: 'power3.out'}, 74.15);
+    tl.to('#av22', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 74.45);
+    tl.to('#card22', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 75.47);
+    tl.to('#el22', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 75.47);
+    tl.fromTo('#el23', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 76.17);
+    tl.from('#av23', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 76.32);
+    tl.from('#ab23', {y: -60, opacity: 0, scale: 0.7, duration: 0.3, ease: 'back.out(1.7)'}, 76.42);
+    tl.to('#av23', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 8, ease: 'sine.inOut', overwrite: 'auto'}, 76.72);
+    tl.to('#card23', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 82.66);
+    tl.to('#el23', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 82.66);
+    tl.from('#el24 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 83.50800000000001);
+    tl.from('#st25', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 83.70800000000001);
+    tl.to('#st25', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 85.20800000000001);
+    tl.from('#nt26', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 86.00800000000001);
+    tl.to('#nt26', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 86.90800000000002);
+    tl.fromTo('#el27', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 87.86);
+    tl.from('#av27', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 88.00999999999999);
+    tl.from('#ab27', {y: -60, opacity: 0, duration: 0.8, ease: 'power2.out'}, 88.11);
+    tl.to('#av27', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 88.41);
+    tl.to('#card27', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 89.19);
+    tl.to('#el27', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 89.19);
+    tl.fromTo('#el28', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 89.89);
+    tl.from('#av28', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 90.03999999999999);
+    tl.from('#ab28', {x: -80, opacity: 0, duration: 0.6, ease: 'power3.out'}, 90.14);
+    tl.to('#av28', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 7, ease: 'sine.inOut', overwrite: 'auto'}, 90.44);
+    tl.to('#card28', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 95.41);
+    tl.to('#el28', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 95.41);
+    tl.fromTo('#el29', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 96.11);
+    tl.from('#av29', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 96.25999999999999);
+    tl.from('#ab29', {y: -60, opacity: 0, duration: 0.8, ease: 'power2.out'}, 96.36);
+    tl.to('#av29', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 96.66);
+    tl.to('#card29', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 98.93);
+    tl.to('#el29', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 98.93);
+    tl.fromTo('#el30', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 99.63000000000001);
+    tl.from('#av30', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 99.78);
+    tl.from('#ab30', {y: 40, opacity: 0, duration: 0.4, ease: 'power2.out'}, 99.88000000000001);
+    tl.to('#av30', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 7, ease: 'sine.inOut', overwrite: 'auto'}, 100.18);
+    tl.to('#card30', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 105.04);
+    tl.to('#el30', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 105.04);
+    tl.fromTo('#el31', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 105.74000000000001);
+    tl.from('#av31', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 105.89);
+    tl.from('#ab31', {y: -60, opacity: 0, duration: 0.8, ease: 'power2.out'}, 105.99000000000001);
+    tl.to('#av31', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut', overwrite: 'auto'}, 106.29);
+    tl.to('#card31', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 107.79);
+    tl.to('#el31', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 107.79);
+    tl.from('#el32 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 108.63600000000002);
+    tl.from('#st33', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 108.83600000000003);
+    tl.to('#st33', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 110.33600000000003);
+    tl.fromTo('#el34', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 110.99000000000001);
+    tl.from('#av34', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 111.14);
+    tl.from('#ab34', {scale: 0.2, rotation: 15, opacity: 0, duration: 0.25, ease: 'power2.out'}, 111.24000000000001);
+    tl.to('#av34', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 111.54);
+    tl.to('#card34', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 111.79);
+    tl.to('#el34', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 111.79);
+    tl.fromTo('#el35', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 112.49000000000001);
+    tl.from('#av35', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 112.64);
+    tl.from('#ab35', {x: -100, opacity: 0, duration: 0.6, ease: 'expo.out'}, 112.74000000000001);
+    tl.to('#av35', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 7, ease: 'sine.inOut', overwrite: 'auto'}, 113.04);
+    tl.to('#card35', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 117.94);
+    tl.to('#el35', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 117.94);
+    tl.fromTo('#el36', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 118.64);
+    tl.from('#av36', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 118.78999999999999);
+    tl.from('#ab36', {x: 80, opacity: 0, duration: 0.5, ease: 'power2.out'}, 118.89);
+    tl.to('#av36', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 8, ease: 'sine.inOut', overwrite: 'auto'}, 119.19);
+    tl.to('#card36', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 125.11);
+    tl.to('#el36', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 125.11);
+    tl.fromTo('#el37', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 125.81);
+    tl.from('#av37', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 125.96);
+    tl.from('#ab37', {x: -70, opacity: 0, duration: 0.45, ease: 'sine.out'}, 126.06);
+    tl.to('#av37', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 126.36);
+    tl.to('#card37', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 127.61);
+    tl.to('#el37', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 127.61);
+    tl.from('#el38 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 128.46400000000006);
+    tl.from('#st39', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 128.66400000000004);
+    tl.to('#st39', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 130.16400000000004);
+    tl.from('#nt40', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 130.96400000000006);
+    tl.to('#nt40', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 131.86400000000003);
+    tl.fromTo('#el41', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 132.81);
+    tl.from('#av41', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 132.96);
+    tl.from('#ab41', {x: -80, opacity: 0, duration: 0.5, ease: 'power3.out'}, 133.06);
+    tl.to('#av41', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut', overwrite: 'auto'}, 133.35999999999999);
+    tl.to('#card41', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 135.46);
+    tl.to('#el41', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 135.46);
+    tl.fromTo('#el42', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 136.16);
+    tl.from('#av42', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 136.31);
+    tl.from('#ab42', {y: -60, opacity: 0, scale: 0.7, duration: 0.3, ease: 'back.out(1.7)'}, 136.41);
+    tl.to('#av42', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 136.70999999999998);
+    tl.to('#card42', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 140.56);
+    tl.to('#el42', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 140.56);
+    tl.fromTo('#el43', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 141.26000000000002);
+    tl.from('#av43', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 141.41000000000003);
+    tl.from('#ab43', {y: -50, opacity: 0, duration: 0.7, ease: 'sine.out'}, 141.51000000000002);
+    tl.to('#av43', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut', overwrite: 'auto'}, 141.81);
+    tl.to('#card43', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 143.48);
+    tl.to('#el43', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 143.48);
+    tl.fromTo('#el44', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 144.18);
+    tl.from('#av44', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 144.33);
+    tl.from('#ab44', {y: -40, opacity: 0, duration: 0.4, ease: 'power2.out'}, 144.43);
+    tl.to('#av44', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 16, ease: 'sine.inOut', overwrite: 'auto'}, 144.73);
+    tl.to('#card44', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 157.17);
+    tl.to('#el44', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 157.17);
+    tl.fromTo('#el45', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 157.87);
+    tl.from('#av45', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 158.02);
+    tl.from('#ab45', {y: 40, opacity: 0, duration: 0.4, ease: 'power2.out'}, 158.12);
+    tl.to('#av45', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 158.42);
+    tl.to('#card45', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 162.1);
+    tl.to('#el45', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 162.1);
+    tl.from('#el46 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 162.95200000000006);
+    tl.from('#st47', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 163.15200000000004);
+    tl.to('#st47', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 164.65200000000004);
+    tl.from('#nt48', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 165.45200000000006);
+    tl.to('#nt48', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 166.49200000000002);
+    tl.from('#nt49', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 167.59200000000004);
+    tl.to('#nt49', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 168.592);
+    tl.fromTo('#el50', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 169.54);
+    tl.from('#av50', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 169.69);
+    tl.from('#ab50', {y: -40, opacity: 0, duration: 0.5, ease: 'sine.out'}, 169.79);
+    tl.to('#av50', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 170.08999999999997);
+    tl.to('#card50', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 173.08);
+    tl.to('#el50', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 173.08);
+    tl.fromTo('#el51', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 173.78);
+    tl.from('#av51', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 173.93);
+    tl.from('#ab51', {y: 40, opacity: 0, duration: 0.4, ease: 'power2.out'}, 174.03);
+    tl.to('#av51', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 2, ease: 'sine.inOut', overwrite: 'auto'}, 174.32999999999998);
+    tl.to('#card51', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 175.61);
+    tl.to('#el51', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 175.61);
+    tl.fromTo('#el52', {xPercent: -50, yPercent: -50, y: -60, opacity: 0}, {xPercent: -50, yPercent: -50, y: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 176.31);
+    tl.from('#av52', {y: -40, opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.out'}, 176.46);
+    tl.from('#ab52', {scale: 0.3, opacity: 0, duration: 0.4, ease: 'back.out(2.5)'}, 176.56);
+    tl.to('#av52', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 176.85999999999999);
+    tl.to('#card52', {opacity: 0, x: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 180.25);
+    tl.to('#el52', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 180.25);
+    tl.fromTo('#el53', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 180.95000000000002);
+    tl.from('#av53', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 181.10000000000002);
+    tl.from('#ab53', {y: -60, opacity: 0, scale: 0.7, duration: 0.3, ease: 'back.out(1.7)'}, 181.20000000000002);
+    tl.to('#av53', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 181.5);
+    tl.to('#card53', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 185.19);
+    tl.to('#el53', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 185.19);
+    tl.fromTo('#el54', {yPercent: -50, x: 80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 185.89000000000001);
+    tl.from('#av54', {x: 60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 186.04000000000002);
+    tl.from('#ab54', {y: 40, opacity: 0, duration: 0.6, ease: 'sine.out'}, 186.14000000000001);
+    tl.to('#av54', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 4, ease: 'sine.inOut', overwrite: 'auto'}, 186.44);
+    tl.to('#card54', {opacity: 0, x: -100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 188.8);
+    tl.to('#el54', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 188.8);
+    tl.fromTo('#el55', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 189.5);
+    tl.from('#av55', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 189.65);
+    tl.from('#ab55', {x: -80, opacity: 0, duration: 0.6, ease: 'power3.out'}, 189.75);
+    tl.to('#av55', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 6, ease: 'sine.inOut', overwrite: 'auto'}, 190.04999999999998);
+    tl.to('#card55', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 194.35);
+    tl.to('#el55', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 194.35);
+    tl.from('#nt56', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 195.20400000000004);
+    tl.to('#nt56', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 196.104);
+    tl.from('#nt57', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 197.20400000000004);
+    tl.to('#nt57', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 198.104);
+    tl.from('#nt58', {y: 30, opacity: 0, duration: 0.5, ease: 'power2.out'}, 199.20400000000004);
+    tl.to('#nt58', {opacity: 0, y: -15, duration: 0.3, ease: 'power2.in'}, 200.104);
+    tl.from('#el59 .scene-orb', {scale: 0.5, opacity: 0, duration: 1.0, ease: 'sine.out'}, 201.20400000000004);
+    tl.from('#st60', {y: -60, opacity: 0, duration: 0.7, ease: 'power3.out'}, 201.40400000000002);
+    tl.to('#st60', {opacity: 0, y: 20, duration: 0.4, ease: 'power2.in'}, 202.90400000000002);
+    tl.fromTo('#el61', {yPercent: -50, x: -80, opacity: 0}, {yPercent: -50, x: 0, opacity: 1, duration: 0.4, ease: 'power3.out'}, 203.55);
+    tl.from('#av61', {x: -60, opacity: 0, duration: 0.4, ease: 'power2.out'}, 203.70000000000002);
+    tl.from('#ab61', {x: -80, opacity: 0, duration: 0.5, ease: 'power3.out'}, 203.8);
+    tl.to('#av61', {scale: 1.08, duration: 0.4, yoyo: true, repeat: 5, ease: 'sine.inOut', overwrite: 'auto'}, 204.1);
+    tl.to('#card61', {opacity: 0, x: 100, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 207.26);
+    tl.to('#el61', {opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: 'auto'}, 207.26);
+    tl.from('.closing-text', {y: -50, opacity: 0, duration: 0.8, ease: 'power3.out'}, 400.31800000000004);
+    tl.from('.closing-sub', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 400.718);
+    tl.from('.closing-orb', {scale: 0, opacity: 0, duration: 1.2, ease: 'expo.out'}, 400.01800000000003);
     window.__timelines["root"] = tl;
   </script>
 </div>
