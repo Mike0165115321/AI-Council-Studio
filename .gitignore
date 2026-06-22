@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Audio cache - keep if you want, or regenerate
+# episodes/*/assets/tts/
+
+# HyperFrames renders
+renders/
+.hyperframes/
+
+# Node
+node_modules/
+package-lock.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+*.mp4
+!examples/*.mp4

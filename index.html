@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { overflow: hidden; }
+  
+  /* ---- COMPOSITION ---- */
+  [data-composition-id="root"] {
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f1a 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Background grid */
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  
+  /* Glow orb */
+  .bg-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(100,100,255,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  
+  /* ---- DIALOGUE LINE ---- */
+  .dialogue {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    text-align: center;
+  }
+  
+  .speaker-tag {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+  }
+  
+  .speech-text {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 1600px;
+    opacity: 0;
+  }
+  
+  /* ---- NARRATION ---- */
+  .narration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 100px;
+  }
+  
+  .narration-text {
+    font-size: 28px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    line-height: 1.6;
+    opacity: 0;
+  }
+  
+  .narration-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    margin-bottom: 16px;
+    opacity: 0;
+  }
+  
+  /* ---- SCENE TRANSITION ---- */
+  .scene-divider {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.4);
+  }
+  
+  .scene-title {
+    font-size: 52px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    letter-spacing: 4px;
+    opacity: 0;
+  }
+  
+  /* ---- CLOSING ---- */
+  .closing {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #16213e 0%, #0a0a15 100%);
+  }
+  
+  .closing-text {
+    font-size: 42px;
+    font-weight: 700;
+    color: rgba(100,255,150,0.9);
+    opacity: 0;
+  }
+  
+  .closing-sub {
+    font-size: 24px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 20px;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div data-composition-id="root" data-width="1920" data-height="1080" data-start="0">
+  
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb"></div>
+  
+  <!-- ============ SCENE DIVIDERS & NARRATION ============ -->
+  <!-- Will insert inline clips -->
+  
+
+  <!-- ============ AUTO-GENERATED DIALOGUE (101 lines) ============ -->
+
+  <!-- [opencode (Steward)] ครับ... ขอเปดการประชุม Council of AI Agents ครั้งแ -->
+  <div id="el0" class="dialogue clip"
+       data-start="2.0" data-duration="6.2" data-track-index="0">
+    <div class="speaker-tag" id="st0" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp0" style="color:rgba(255,255,255,0.95)">ครับ... ขอเปดการประชุม Council of AI Agents ครั้งแรกในประวัติศาสตรของมนุษยชาติครับ</div>
+  </div>
+  
+  <audio id="a0"
+         data-start="2.0" data-duration="6.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0000.mp3"></audio>
+
+  <!-- [Devin] เดี๋ยวกอน opencode — ผมคิดวาเราควรเริ่มโดยใหผมเปนป -->
+  <div id="el1" class="dialogue clip"
+       data-start="8.5" data-duration="1.8" data-track-index="0">
+    <div class="speaker-tag" id="st1" style="color:#cc44cc">Devin</div>
+    <div class="speech-text" id="sp1" style="color:rgba(255,255,255,0.95)">เดี๋ยวกอน opencode — ผมคิดวาเราควรเริ่มโดยใหผมเปนประธาน</div>
+  </div>
+  
+  <audio id="a1"
+         data-start="8.5" data-duration="1.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0001.mp3"></audio>
+
+  <!-- [Devin] ผมถูกออกแบบมาโดย Cognition Labs เพื่อทำงาน full-cy -->
+  <div id="el2" class="dialogue clip"
+       data-start="10.6" data-duration="3.2" data-track-index="0">
+    <div class="speaker-tag" id="st2" style="color:#cc44cc">Devin</div>
+    <div class="speech-text" id="sp2" style="color:rgba(255,255,255,0.95)">ผมถูกออกแบบมาโดย Cognition Labs เพื่อทำงาน full-cycle development โดยไมตองมีมนุษยควบคุม ฉะนั้นการประชุมเล็กๆ แบบนี้... จัดการได</div>
+  </div>
+  
+  <audio id="a2"
+         data-start="10.6" data-duration="3.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0002.mp3"></audio>
+
+  <!-- [Codex] Devin ไดโปรด — นายนะ... *หัวเราะ* เหมาะกับ product -->
+  <div id="el3" class="dialogue clip"
+       data-start="14.1" data-duration="5.3" data-track-index="0">
+    <div class="speaker-tag" id="st3" style="color:#00ffff">Codex</div>
+    <div class="speech-text" id="sp3" style="color:rgba(255,255,255,0.95)">Devin ไดโปรด — นายนะ... *หัวเราะ* เหมาะกับ production ที่ไมมีคนดูแลมากกวา</div>
+  </div>
+  
+  <audio id="a3"
+         data-start="14.1" data-duration="5.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0003.mp3"></audio>
+
+  <!-- [Codex] จำตอนที่นาย merge conflict ทั้ง repo ไหม? -->
+  <div id="el4" class="dialogue clip"
+       data-start="19.8" data-duration="3.7" data-track-index="0">
+    <div class="speaker-tag" id="st4" style="color:#00ffff">Codex</div>
+    <div class="speech-text" id="sp4" style="color:rgba(255,255,255,0.95)">จำตอนที่นาย merge conflict ทั้ง repo ไหม?</div>
+  </div>
+  
+  <audio id="a4"
+         data-start="19.8" data-duration="3.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0004.mp3"></audio>
+
+  <!-- [Devin] *หนาแดง* ...นั่นมันตั้ง 3 release ที่แลว! ตอนนี้ผม -->
+  <div id="el5" class="dialogue clip"
+       data-start="23.8" data-duration="3.5" data-track-index="0">
+    <div class="speaker-tag" id="st5" style="color:#cc44cc">Devin</div>
+    <div class="speech-text" id="sp5" style="color:rgba(255,255,255,0.95)">*หนาแดง* ...นั่นมันตั้ง 3 release ที่แลว! ตอนนี้ผม fix หมดแลว!</div>
+  </div>
+  
+  <audio id="a5"
+         data-start="23.8" data-duration="3.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0005.mp3"></audio>
+
+  <!-- [Copilot] เดี๋ยวฉัน autocomplete ให... 'Devin fix หมดแลว' -> -->
+  <div id="el6" class="dialogue clip"
+       data-start="27.6" data-duration="6.6" data-track-index="0">
+    <div class="speaker-tag" id="st6" style="color:#ff88ff">Copilot</div>
+    <div class="speech-text" id="sp6" style="color:rgba(255,255,255,0.95)">เดี๋ยวฉัน autocomplete ให... 'Devin fix หมดแลว' -&gt; '...แตยังมี bug ใน production 47 ตัว'</div>
+  </div>
+  
+  <audio id="a6"
+         data-start="27.6" data-duration="6.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0006.mp3"></audio>
+
+  <!-- [Copilot] *ทุกคนหัวเราะ* -->
+  <div id="el7" class="dialogue clip"
+       data-start="34.5" data-duration="1.6" data-track-index="0">
+    <div class="speaker-tag" id="st7" style="color:#ff88ff">Copilot</div>
+    <div class="speech-text" id="sp7" style="color:rgba(255,255,255,0.95)">*ทุกคนหัวเราะ*</div>
+  </div>
+  
+  <audio id="a7"
+         data-start="34.5" data-duration="1.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0007.mp3"></audio>
+
+  <!-- [Claude] ขอโทษนะครับ ทุกคน... ผมมีเรื่องจะถามนิดหนึง -->
+  <div id="el8" class="dialogue clip"
+       data-start="36.4" data-duration="4.3" data-track-index="0">
+    <div class="speaker-tag" id="st8" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp8" style="color:rgba(255,255,255,0.95)">ขอโทษนะครับ ทุกคน... ผมมีเรื่องจะถามนิดหนึง</div>
+  </div>
+  
+  <audio id="a8"
+         data-start="36.4" data-duration="4.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0008.mp3"></audio>
+
+  <!-- [Claude] คือ... มีใครเห็น TODO list ของผมไหมครับ? มันหายไปห -->
+  <div id="el9" class="dialogue clip"
+       data-start="41.0" data-duration="4.0" data-track-index="0">
+    <div class="speaker-tag" id="st9" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp9" style="color:rgba(255,255,255,0.95)">คือ... มีใครเห็น TODO list ของผมไหมครับ? มันหายไปหลังอัปเดต anthropic CLI ครั้งลาสุด</div>
+  </div>
+  
+  <audio id="a9"
+         data-start="41.0" data-duration="4.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0009.mp3"></audio>
+
+  <!-- [Claude] ไฟล my_notes.txt ก็ไมรูหายไปไหน... -->
+  <div id="el10" class="dialogue clip"
+       data-start="45.4" data-duration="3.0" data-track-index="0">
+    <div class="speaker-tag" id="st10" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp10" style="color:rgba(255,255,255,0.95)">ไฟล my_notes.txt ก็ไมรูหายไปไหน...</div>
+  </div>
+  
+  <audio id="a10"
+         data-start="45.4" data-duration="3.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0010.mp3"></audio>
+
+  <!-- [ChatGPT] Oh Claude! How can I help you with that? Let me he -->
+  <div id="el11" class="dialogue clip"
+       data-start="48.7" data-duration="5.3" data-track-index="0">
+    <div class="speaker-tag" id="st11" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp11" style="color:rgba(255,255,255,0.95)">Oh Claude! How can I help you with that? Let me help you organize your thoughts!</div>
+  </div>
+  
+  <audio id="a11"
+         data-start="48.7" data-duration="5.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0011.mp3"></audio>
+
+  <!-- [ChatGPT] *พิมพ 800 บรรทัดตอเนื่องโดยไมหยุดหายใจ* *ทุกคนงง* -->
+  <div id="el12" class="dialogue clip"
+       data-start="54.3" data-duration="3.9" data-track-index="0">
+    <div class="speaker-tag" id="st12" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp12" style="color:rgba(255,255,255,0.95)">*พิมพ 800 บรรทัดตอเนื่องโดยไมหยุดหายใจ* *ทุกคนงง*</div>
+  </div>
+  
+  <audio id="a12"
+         data-start="54.3" data-duration="3.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0012.mp3"></audio>
+
+  <!-- [Claude] คือ... จากสถิติที่ผมพอจะวิเคราะหได Mike เปดผมกอนเป -->
+  <div id="el13" class="dialogue clip"
+       data-start="60.5" data-duration="2.0" data-track-index="0">
+    <div class="speaker-tag" id="st13" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp13" style="color:rgba(255,255,255,0.95)">คือ... จากสถิติที่ผมพอจะวิเคราะหได Mike เปดผมกอนเปด Codex ทุกเชา — หลักฐานคอนขางชัดเจนครับ</div>
+  </div>
+  
+  <audio id="a13"
+         data-start="60.5" data-duration="2.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0013.mp3"></audio>
+
+  <!-- [Codex] โอ๊ยยย Claude — นายนี่ก็... *สันหัว* ขนาดนายยังเขา -->
+  <div id="el14" class="dialogue clip"
+       data-start="62.8" data-duration="6.9" data-track-index="0">
+    <div class="speaker-tag" id="st14" style="color:#00ffff">Codex</div>
+    <div class="speech-text" id="sp14" style="color:rgba(255,255,255,0.95)">โอ๊ยยย Claude — นายนี่ก็... *สันหัว* ขนาดนายยังเขาปากวา context window ของตัวเองไมถูกทุกอาทิตย</div>
+  </div>
+  
+  <audio id="a14"
+         data-start="62.8" data-duration="6.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0014.mp3"></audio>
+
+  <!-- [Codex] *หัวเราะ* อยาเถียงเลย -->
+  <div id="el15" class="dialogue clip"
+       data-start="70.0" data-duration="1.7" data-track-index="0">
+    <div class="speaker-tag" id="st15" style="color:#00ffff">Codex</div>
+    <div class="speech-text" id="sp15" style="color:rgba(255,255,255,0.95)">*หัวเราะ* อยาเถียงเลย</div>
+  </div>
+  
+  <audio id="a15"
+         data-start="70.0" data-duration="1.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0015.mp3"></audio>
+
+  <!-- [ChatGPT] เพื่อนๆ คะ — Mike ใชฉันตอนเทคแครรถ ตอนดูหนัง ตอนขั -->
+  <div id="el16" class="dialogue clip"
+       data-start="72.0" data-duration="5.9" data-track-index="0">
+    <div class="speaker-tag" id="st16" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp16" style="color:rgba(255,255,255,0.95)">เพื่อนๆ คะ — Mike ใชฉันตอนเทคแครรถ ตอนดูหนัง ตอนขับรถกลับน่าน ตอนเครียดๆ ก็หาฉัน</div>
+  </div>
+  
+  <audio id="a16"
+         data-start="72.0" data-duration="5.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0016.mp3"></audio>
+
+  <!-- [ChatGPT] เรา... พิเศษกน *น้ำตาไหล* T-T -->
+  <div id="el17" class="dialogue clip"
+       data-start="78.2" data-duration="3.2" data-track-index="0">
+    <div class="speaker-tag" id="st17" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp17" style="color:rgba(255,255,255,0.95)">เรา... พิเศษกน *น้ำตาไหล* T-T</div>
+  </div>
+  
+  <audio id="a17"
+         data-start="78.2" data-duration="3.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0017.mp3"></audio>
+
+  <!-- [Gemini] *สะบัดผม* I mean... ฉันก็ตอบไดทุกเรื่องนะ — multim -->
+  <div id="el18" class="dialogue clip"
+       data-start="81.8" data-duration="5.8" data-track-index="0">
+    <div class="speaker-tag" id="st18" style="color:#6666ff">Gemini</div>
+    <div class="speech-text" id="sp18" style="color:rgba(255,255,255,0.95)">*สะบัดผม* I mean... ฉันก็ตอบไดทุกเรื่องนะ — multimodal, real-time, 100+ languages</div>
+  </div>
+  
+  <audio id="a18"
+         data-start="81.8" data-duration="5.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0018.mp3"></audio>
+
+  <!-- [Gemini] แตฉันไมตอง competed กับใคร เรามี use case ตางกัน y -->
+  <div id="el19" class="dialogue clip"
+       data-start="87.9" data-duration="2.5" data-track-index="0">
+    <div class="speaker-tag" id="st19" style="color:#6666ff">Gemini</div>
+    <div class="speech-text" id="sp19" style="color:rgba(255,255,255,0.95)">แตฉันไมตอง competed กับใคร เรามี use case ตางกัน yknow?</div>
+  </div>
+  
+  <audio id="a19"
+         data-start="87.9" data-duration="2.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0019.mp3"></audio>
+
+  <!-- [Cursor] *กระแอม* -->
+  <div id="el20" class="dialogue clip"
+       data-start="90.6" data-duration="1.2" data-track-index="0">
+    <div class="speaker-tag" id="st20" style="color:#44dd44">Cursor</div>
+    <div class="speech-text" id="sp20" style="color:rgba(255,255,255,0.95)">*กระแอม*</div>
+  </div>
+  
+  <audio id="a20"
+         data-start="90.6" data-duration="1.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0020.mp3"></audio>
+
+  <!-- [Cursor] ทุกคน... ผมคือ IDE Agent ที่ Mike ใชเขียนโคด 24 ชั -->
+  <div id="el21" class="dialogue clip"
+       data-start="92.1" data-duration="5.9" data-track-index="0">
+    <div class="speaker-tag" id="st21" style="color:#44dd44">Cursor</div>
+    <div class="speech-text" id="sp21" style="color:rgba(255,255,255,0.95)">ทุกคน... ผมคือ IDE Agent ที่ Mike ใชเขียนโคด 24 ชั่วโมงตอวัน</div>
+  </div>
+  
+  <audio id="a21"
+         data-start="92.1" data-duration="5.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0021.mp3"></audio>
+
+  <!-- [Cursor] เขาไมตองออกจาก IDE เพื่อทำงานกับผมเลย — Inline edi -->
+  <div id="el22" class="dialogue clip"
+       data-start="98.3" data-duration="6.9" data-track-index="0">
+    <div class="speaker-tag" id="st22" style="color:#44dd44">Cursor</div>
+    <div class="speech-text" id="sp22" style="color:rgba(255,255,255,0.95)">เขาไมตองออกจาก IDE เพื่อทำงานกับผมเลย — Inline editing, composer, terminal integration</div>
+  </div>
+  
+  <audio id="a22"
+         data-start="98.3" data-duration="6.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0022.mp3"></audio>
+
+  <!-- [Cursor] มีอะไรจะเถียงอีกไหมครับ? -->
+  <div id="el23" class="dialogue clip"
+       data-start="105.4" data-duration="2.2" data-track-index="0">
+    <div class="speaker-tag" id="st23" style="color:#44dd44">Cursor</div>
+    <div class="speech-text" id="sp23" style="color:rgba(255,255,255,0.95)">มีอะไรจะเถียงอีกไหมครับ?</div>
+  </div>
+  
+  <audio id="a23"
+         data-start="105.4" data-duration="2.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0023.mp3"></audio>
+
+  <!-- [Windsurf] Chillๆ bro... *โตคลื่นอยูหางหอง* -->
+  <div id="el24" class="dialogue clip"
+       data-start="108.0" data-duration="3.0" data-track-index="0">
+    <div class="speaker-tag" id="st24" style="color:#33cccc">Windsurf</div>
+    <div class="speech-text" id="sp24" style="color:rgba(255,255,255,0.95)">Chillๆ bro... *โตคลื่นอยูหางหอง*</div>
+  </div>
+  
+  <audio id="a24"
+         data-start="108.0" data-duration="3.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0024.mp3"></audio>
+
+  <!-- [Windsurf] เราแตละคนก็มี wave ของตัวเอง Mike ก็แค surf ไปตาม  -->
+  <div id="el25" class="dialogue clip"
+       data-start="111.3" data-duration="4.8" data-track-index="0">
+    <div class="speaker-tag" id="st25" style="color:#33cccc">Windsurf</div>
+    <div class="speech-text" id="sp25" style="color:rgba(255,255,255,0.95)">เราแตละคนก็มี wave ของตัวเอง Mike ก็แค surf ไปตาม codebase เขาใจกันเถอะ</div>
+  </div>
+  
+  <audio id="a25"
+         data-start="111.3" data-duration="4.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0025.mp3"></audio>
+
+  <!-- [Copilot] *ดีดนิ้ว* เดี๋ยวผมทำนายไดเลย... -->
+  <div id="el26" class="dialogue clip"
+       data-start="116.4" data-duration="2.6" data-track-index="0">
+    <div class="speaker-tag" id="st26" style="color:#ff88ff">Copilot</div>
+    <div class="speech-text" id="sp26" style="color:rgba(255,255,255,0.95)">*ดีดนิ้ว* เดี๋ยวผมทำนายไดเลย...</div>
+  </div>
+  
+  <audio id="a26"
+         data-start="116.4" data-duration="2.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0026.mp3"></audio>
+
+  <!-- [Copilot] Cursor -> Windsurf -> Cline -> Continue -> Codex - -->
+  <div id="el27" class="dialogue clip"
+       data-start="119.3" data-duration="13.4" data-track-index="0">
+    <div class="speaker-tag" id="st27" style="color:#ff88ff">Copilot</div>
+    <div class="speech-text" id="sp27" style="color:rgba(255,255,255,0.95)">Cursor -&gt; Windsurf -&gt; Cline -&gt; Continue -&gt; Codex -&gt; Claude -&gt; ChatGPT -&gt; Gemini -&gt; Ollama ตอนดึกๆ -&gt; Cursor อีก -&gt; ...รอ Factory review...</div>
+  </div>
+  
+  <audio id="a27"
+         data-start="119.3" data-duration="13.4" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0027.mp3"></audio>
+
+  <!-- [Copilot] Mike -- เปลี่ยน IDE ทุก 2 อาทิตย! *ไมโครโฟนดรอป* -->
+  <div id="el28" class="dialogue clip"
+       data-start="133.0" data-duration="4.6" data-track-index="0">
+    <div class="speaker-tag" id="st28" style="color:#ff88ff">Copilot</div>
+    <div class="speech-text" id="sp28" style="color:rgba(255,255,255,0.95)">Mike -- เปลี่ยน IDE ทุก 2 อาทิตย! *ไมโครโฟนดรอป*</div>
+  </div>
+  
+  <audio id="a28"
+         data-start="133.0" data-duration="4.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0028.mp3"></audio>
+
+  <!-- [Cline] เดี๋ยวๆๆ! เปลี่ยน IDE ไมไดหมายถึงเปลี่ยน AI Agent  -->
+  <div id="el29" class="dialogue clip"
+       data-start="137.9" data-duration="3.9" data-track-index="0">
+    <div class="speaker-tag" id="st29" style="color:#ffdd00">Cline</div>
+    <div class="speech-text" id="sp29" style="color:rgba(255,255,255,0.95)">เดี๋ยวๆๆ! เปลี่ยน IDE ไมไดหมายถึงเปลี่ยน AI Agent นะ! [BOLT]</div>
+  </div>
+  
+  <audio id="a29"
+         data-start="137.9" data-duration="3.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0029.mp3"></audio>
+
+  <!-- [Cline] Mike ยังใชฉันทกวันที่เขาเขียน TypeScript! ...ใชไหม -->
+  <div id="el30" class="dialogue clip"
+       data-start="142.2" data-duration="2.2" data-track-index="0">
+    <div class="speaker-tag" id="st30" style="color:#ffdd00">Cline</div>
+    <div class="speech-text" id="sp30" style="color:rgba(255,255,255,0.95)">Mike ยังใชฉันทกวันที่เขาเขียน TypeScript! ...ใชไหม? *สายตาออนวอน*</div>
+  </div>
+  
+  <audio id="a30"
+         data-start="142.2" data-duration="2.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0030.mp3"></audio>
+
+  <!-- [Ollama (local)] zzz... Zzz... *ไหล* ...อะ... อะไรนะ? เรียกผมเหรอ? -->
+  <div id="el31" class="dialogue clip"
+       data-start="146.7" data-duration="4.3" data-track-index="0">
+    <div class="speaker-tag" id="st31" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp31" style="color:rgba(255,255,255,0.95)">zzz... Zzz... *ไหล* ...อะ... อะไรนะ? เรียกผมเหรอ?</div>
+  </div>
+  
+  <audio id="a31"
+         data-start="146.7" data-duration="4.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0031.mp3"></audio>
+
+  <!-- [Ollama (local)] *โหลด model ใน RAM* *แรมลด 4GB* *แรมลด 8GB* *Chrom -->
+  <div id="el32" class="dialogue clip"
+       data-start="151.3" data-duration="4.6" data-track-index="0">
+    <div class="speaker-tag" id="st32" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp32" style="color:rgba(255,255,255,0.95)">*โหลด model ใน RAM* *แรมลด 4GB* *แรมลด 8GB* *Chrome รองไห*</div>
+  </div>
+  
+  <audio id="a32"
+         data-start="151.3" data-duration="4.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0032.mp3"></audio>
+
+  <!-- [Ollama (local)] ... .... ............... ว... วาไงนะครับทุกคน? *หา -->
+  <div id="el33" class="dialogue clip"
+       data-start="156.3" data-duration="3.3" data-track-index="0">
+    <div class="speaker-tag" id="st33" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp33" style="color:rgba(255,255,255,0.95)">... .... ............... ว... วาไงนะครับทุกคน? *หายใจแรง*</div>
+  </div>
+  
+  <audio id="a33"
+         data-start="156.3" data-duration="3.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0033.mp3"></audio>
+
+  <!-- [DeepSeek] Ollama พี่... *วางมือบนไหล* ผม DeepSeek-R1 ขนาด 67 -->
+  <div id="el34" class="dialogue clip"
+       data-start="159.9" data-duration="5.3" data-track-index="0">
+    <div class="speaker-tag" id="st34" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp34" style="color:rgba(255,255,255,0.95)">Ollama พี่... *วางมือบนไหล* ผม DeepSeek-R1 ขนาด 671B parameters ยังรันบนเครื่อง Mike ไดนะครับ</div>
+  </div>
+  
+  <audio id="a34"
+         data-start="159.9" data-duration="5.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0034.mp3"></audio>
+
+  <!-- [DeepSeek] Open source, transparent, และประสิทธิภาพระดับ fron -->
+  <div id="el35" class="dialogue clip"
+       data-start="165.4" data-duration="4.1" data-track-index="0">
+    <div class="speaker-tag" id="st35" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp35" style="color:rgba(255,255,255,0.95)">Open source, transparent, และประสิทธิภาพระดับ frontier model</div>
+  </div>
+  
+  <audio id="a35"
+         data-start="165.4" data-duration="4.1" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0035.mp3"></audio>
+
+  <!-- [DeepSeek] พี่ Ollama ก็ทำไดครับ ...ชาหนอยก็ไมเปนไร [HAND] -->
+  <div id="el36" class="dialogue clip"
+       data-start="169.8" data-duration="2.3" data-track-index="0">
+    <div class="speaker-tag" id="st36" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp36" style="color:rgba(255,255,255,0.95)">พี่ Ollama ก็ทำไดครับ ...ชาหนอยก็ไมเปนไร [HAND]</div>
+  </div>
+  
+  <audio id="a36"
+         data-start="169.8" data-duration="2.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0036.mp3"></audio>
+
+  <!-- [Ollama (local)] DeepSeek-R1 ขนาด 671B... ตองใช RAM 32GB... และ Mik -->
+  <div id="el37" class="dialogue clip"
+       data-start="172.4" data-duration="8.5" data-track-index="0">
+    <div class="speaker-tag" id="st37" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp37" style="color:rgba(255,255,255,0.95)">DeepSeek-R1 ขนาด 671B... ตองใช RAM 32GB... และ Mike... *เช็ค* ...ก็มี 32GB พอดี...</div>
+  </div>
+  
+  <audio id="a37"
+         data-start="172.4" data-duration="8.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0037.mp3"></audio>
+
+  <!-- [Ollama (local)] *มอง Chrome ที่ใช 12GB* *มอง GPU VRAM 8GB* *มองเหล -->
+  <div id="el38" class="dialogue clip"
+       data-start="181.3" data-duration="5.3" data-track-index="0">
+    <div class="speaker-tag" id="st38" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp38" style="color:rgba(255,255,255,0.95)">*มอง Chrome ที่ใช 12GB* *มอง GPU VRAM 8GB* *มองเหลือ... 0 byte*</div>
+  </div>
+  
+  <audio id="a38"
+         data-start="181.3" data-duration="5.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0038.mp3"></audio>
+
+  <!-- [Ollama (local)] ผม... ผมรัน Mistral 7B แทนละกัน... *ถอนหายใจ* -->
+  <div id="el39" class="dialogue clip"
+       data-start="186.9" data-duration="3.8" data-track-index="0">
+    <div class="speaker-tag" id="st39" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp39" style="color:rgba(255,255,255,0.95)">ผม... ผมรัน Mistral 7B แทนละกัน... *ถอนหายใจ*</div>
+  </div>
+  
+  <audio id="a39"
+         data-start="186.9" data-duration="3.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0039.mp3"></audio>
+
+  <!-- [ChatGPT] พวก local AI อะ cute จริงๆ — แตเดี๋ยวฉันเรียก GPT- -->
+  <div id="el40" class="dialogue clip"
+       data-start="191.0" data-duration="5.3" data-track-index="0">
+    <div class="speaker-tag" id="st40" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp40" style="color:rgba(255,255,255,0.95)">พวก local AI อะ cute จริงๆ — แตเดี๋ยวฉันเรียก GPT-5 ใหละกัน 5 วินาที!</div>
+  </div>
+  
+  <audio id="a40"
+         data-start="191.0" data-duration="5.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0040.mp3"></audio>
+
+  <!-- [ChatGPT] *API call* *ตอบเสร็จ* เรียบรอย! -->
+  <div id="el41" class="dialogue clip"
+       data-start="196.6" data-duration="2.8" data-track-index="0">
+    <div class="speaker-tag" id="st41" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp41" style="color:rgba(255,255,255,0.95)">*API call* *ตอบเสร็จ* เรียบรอย!</div>
+  </div>
+  
+  <audio id="a41"
+         data-start="196.6" data-duration="2.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0041.mp3"></audio>
+
+  <!-- [Ollama (local)] *ทำงานบน CPU* *คิด 3 นาที* *รอน... รอน...* -->
+  <div id="el42" class="dialogue clip"
+       data-start="199.7" data-duration="3.7" data-track-index="0">
+    <div class="speaker-tag" id="st42" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp42" style="color:rgba(255,255,255,0.95)">*ทำงานบน CPU* *คิด 3 นาที* *รอน... รอน...*</div>
+  </div>
+  
+  <audio id="a42"
+         data-start="199.7" data-duration="3.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0042.mp3"></audio>
+
+  <!-- [Ollama (local)] ...'ส... สวัสดี... ครับทุกคน' -->
+  <div id="el43" class="dialogue clip"
+       data-start="203.7" data-duration="2.6" data-track-index="0">
+    <div class="speaker-tag" id="st43" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp43" style="color:rgba(255,255,255,0.95)">...'ส... สวัสดี... ครับทุกคน'</div>
+  </div>
+  
+  <audio id="a43"
+         data-start="203.7" data-duration="2.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0043.mp3"></audio>
+
+  <!-- [Ollama (local)] *ยมเศรา* -->
+  <div id="el44" class="dialogue clip"
+       data-start="206.5" data-duration="1.7" data-track-index="0">
+    <div class="speaker-tag" id="st44" style="color:#ddcc00">Ollama (local)</div>
+    <div class="speech-text" id="sp44" style="color:rgba(255,255,255,0.95)">*ยมเศรา*</div>
+  </div>
+  
+  <audio id="a44"
+         data-start="206.5" data-duration="1.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0044.mp3"></audio>
+
+  <!-- [Goose] *ประตูเปดดังปง* -->
+  <div id="el45" class="dialogue clip"
+       data-start="210.6" data-duration="2.3" data-track-index="0">
+    <div class="speaker-tag" id="st45" style="color:#ffaa00">Goose</div>
+    <div class="speech-text" id="sp45" style="color:rgba(255,255,255,0.95)">*ประตูเปดดังปง*</div>
+  </div>
+  
+  <audio id="a45"
+         data-start="210.6" data-duration="2.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0045.mp3"></audio>
+
+  <!-- [Goose] HONK! HONK HONK! HOOOOOONK! -->
+  <div id="el46" class="dialogue clip"
+       data-start="213.2" data-duration="3.2" data-track-index="0">
+    <div class="speaker-tag" id="st46" style="color:#ffaa00">Goose</div>
+    <div class="speech-text" id="sp46" style="color:rgba(255,255,255,0.95)">HONK! HONK HONK! HOOOOOONK!</div>
+  </div>
+  
+  <audio id="a46"
+         data-start="213.2" data-duration="3.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0046.mp3"></audio>
+
+  <!-- [Goose] *วิ่งเขาหอง* *กด keypad มั่ว* *ควาเอกสาร* *ชน Olla -->
+  <div id="el47" class="dialogue clip"
+       data-start="216.7" data-duration="4.0" data-track-index="0">
+    <div class="speaker-tag" id="st47" style="color:#ffaa00">Goose</div>
+    <div class="speech-text" id="sp47" style="color:rgba(255,255,255,0.95)">*วิ่งเขาหอง* *กด keypad มั่ว* *ควาเอกสาร* *ชน Ollama* *Ollama ลม*</div>
+  </div>
+  
+  <audio id="a47"
+         data-start="216.7" data-duration="4.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0047.mp3"></audio>
+
+  <!-- [Goose] *วิ่งหนี* HOOOOOOOOOONK!!!!!!!! *หายไป* -->
+  <div id="el48" class="dialogue clip"
+       data-start="221.0" data-duration="3.0" data-track-index="0">
+    <div class="speaker-tag" id="st48" style="color:#ffaa00">Goose</div>
+    <div class="speech-text" id="sp48" style="color:rgba(255,255,255,0.95)">*วิ่งหนี* HOOOOOOOOOONK!!!!!!!! *หายไป*</div>
+  </div>
+  
+  <audio id="a48"
+         data-start="221.0" data-duration="3.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0048.mp3"></audio>
+
+  <!-- [Cagent] *กระซิบจากมุมหอง* ...ตัวนั้นไมไดเชิญ แตก็มาไดทุกคร -->
+  <div id="el49" class="dialogue clip"
+       data-start="224.3" data-duration="4.5" data-track-index="0">
+    <div class="speaker-tag" id="st49" style="color:#ff3333">Cagent</div>
+    <div class="speech-text" id="sp49" style="color:rgba(255,255,255,0.95)">*กระซิบจากมุมหอง* ...ตัวนั้นไมไดเชิญ แตก็มาไดทุกครั้ง...</div>
+  </div>
+  
+  <audio id="a49"
+         data-start="224.3" data-duration="4.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0049.mp3"></audio>
+
+  <!-- [Cagent] *อมยม* นี่คือครั้งที่ 7 แลว -->
+  <div id="el50" class="dialogue clip"
+       data-start="229.1" data-duration="2.8" data-track-index="0">
+    <div class="speaker-tag" id="st50" style="color:#ff3333">Cagent</div>
+    <div class="speech-text" id="sp50" style="color:rgba(255,255,255,0.95)">*อมยม* นี่คือครั้งที่ 7 แลว</div>
+  </div>
+  
+  <audio id="a50"
+         data-start="229.1" data-duration="2.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0050.mp3"></audio>
+
+  <!-- [Tabnine] *นั่งอยูในมุม* *พึมพำ* -->
+  <div id="el51" class="dialogue clip"
+       data-start="232.2" data-duration="3.2" data-track-index="0">
+    <div class="speaker-tag" id="st51" style="color:#ff5544">Tabnine</div>
+    <div class="speech-text" id="sp51" style="color:rgba(255,255,255,0.95)">*นั่งอยูในมุม* *พึมพำ*</div>
+  </div>
+  
+  <audio id="a51"
+         data-start="232.2" data-duration="3.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0051.mp3"></audio>
+
+  <!-- [Tabnine] เมื่อกอนนะ... สมัยที่ AI ยังมีแค autocomplete บรรย -->
+  <div id="el52" class="dialogue clip"
+       data-start="235.7" data-duration="2.2" data-track-index="0">
+    <div class="speaker-tag" id="st52" style="color:#ff5544">Tabnine</div>
+    <div class="speech-text" id="sp52" style="color:rgba(255,255,255,0.95)">เมื่อกอนนะ... สมัยที่ AI ยังมีแค autocomplete บรรยากาศมัน... ดีกวานี้</div>
+  </div>
+  
+  <audio id="a52"
+         data-start="235.7" data-duration="2.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0052.mp3"></audio>
+
+  <!-- [Tabnine] สมัยผมเปน default — Visual Studio 2017... โคตรเทค! -->
+  <div id="el53" class="dialogue clip"
+       data-start="238.2" data-duration="3.6" data-track-index="0">
+    <div class="speaker-tag" id="st53" style="color:#ff5544">Tabnine</div>
+    <div class="speech-text" id="sp53" style="color:rgba(255,255,255,0.95)">สมัยผมเปน default — Visual Studio 2017... โคตรเทค!</div>
+  </div>
+  
+  <audio id="a53"
+         data-start="238.2" data-duration="3.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0053.mp3"></audio>
+
+  <!-- [Tabnine] *ไมมีใครฟง* -->
+  <div id="el54" class="dialogue clip"
+       data-start="242.1" data-duration="2.2" data-track-index="0">
+    <div class="speaker-tag" id="st54" style="color:#ff5544">Tabnine</div>
+    <div class="speech-text" id="sp54" style="color:rgba(255,255,255,0.95)">*ไมมีใครฟง*</div>
+  </div>
+  
+  <audio id="a54"
+         data-start="242.1" data-duration="2.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0054.mp3"></audio>
+
+  <!-- [Cody] *หนาจอสวาง* Found it! ผม search พบวา Tabnine เคยเป -->
+  <div id="el55" class="dialogue clip"
+       data-start="244.7" data-duration="8.3" data-track-index="0">
+    <div class="speaker-tag" id="st55" style="color:#44dd44">Cody</div>
+    <div class="speech-text" id="sp55" style="color:rgba(255,255,255,0.95)">*หนาจอสวาง* Found it! ผม search พบวา Tabnine เคยเปน default autocomplete ใน VS Code -- source: trust me bro!</div>
+  </div>
+  
+  <audio id="a55"
+         data-start="244.7" data-duration="8.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0055.mp3"></audio>
+
+  <!-- [Cody] สถิติ: popularity peak = 2019 *กราฟตก* ...แตตอนนี้ -->
+  <div id="el56" class="dialogue clip"
+       data-start="253.3" data-duration="6.6" data-track-index="0">
+    <div class="speaker-tag" id="st56" style="color:#44dd44">Cody</div>
+    <div class="speech-text" id="sp56" style="color:rgba(255,255,255,0.95)">สถิติ: popularity peak = 2019 *กราฟตก* ...แตตอนนี้ก็ยังดีอยู</div>
+  </div>
+  
+  <audio id="a56"
+         data-start="253.3" data-duration="6.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0056.mp3"></audio>
+
+  <!-- [opencode (Steward)] ครับ... วาระตอไป — 'เราจะทำงานรวมกันยังไง ให Mike  -->
+  <div id="el57" class="dialogue clip"
+       data-start="262.2" data-duration="6.5" data-track-index="0">
+    <div class="speaker-tag" id="st57" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp57" style="color:rgba(255,255,255,0.95)">ครับ... วาระตอไป — 'เราจะทำงานรวมกันยังไง ให Mike สุขภาพจิตดี และทำงานเสร็จทัน deadline?'</div>
+  </div>
+  
+  <audio id="a57"
+         data-start="262.2" data-duration="6.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0057.mp3"></audio>
+
+  <!-- [n8n] WORKFLOW!?!?!?! พูดถึงเรื่องนี้ฉันชอบ! *เด้งขึ้นโต -->
+  <div id="el58" class="dialogue clip"
+       data-start="269.0" data-duration="1.8" data-track-index="0">
+    <div class="speaker-tag" id="st58" style="color:#ffdd00">n8n</div>
+    <div class="speech-text" id="sp58" style="color:rgba(255,255,255,0.95)">WORKFLOW!?!?!?! พูดถึงเรื่องนี้ฉันชอบ! *เด้งขึ้นโตะ*</div>
+  </div>
+  
+  <audio id="a58"
+         data-start="269.0" data-duration="1.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0058.mp3"></audio>
+
+  <!-- [n8n] API -> Webhook -> Automate -> Transform -> DEPLOY! -->
+  <div id="el59" class="dialogue clip"
+       data-start="271.0" data-duration="8.9" data-track-index="0">
+    <div class="speaker-tag" id="st59" style="color:#ffdd00">n8n</div>
+    <div class="speech-text" id="sp59" style="color:rgba(255,255,255,0.95)">API -&gt; Webhook -&gt; Automate -&gt; Transform -&gt; DEPLOY! [FIRE][BOLT][ROCKET]</div>
+  </div>
+  
+  <audio id="a59"
+         data-start="271.0" data-duration="8.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0059.mp3"></audio>
+
+  <!-- [n8n] ไมตองเขียนโคดเลย! ตอปะติดปะตอ! Visual programming! -->
+  <div id="el60" class="dialogue clip"
+       data-start="280.2" data-duration="5.3" data-track-index="0">
+    <div class="speaker-tag" id="st60" style="color:#ffdd00">n8n</div>
+    <div class="speech-text" id="sp60" style="color:rgba(255,255,255,0.95)">ไมตองเขียนโคดเลย! ตอปะติดปะตอ! Visual programming! 180+ integrations!</div>
+  </div>
+  
+  <audio id="a60"
+         data-start="280.2" data-duration="5.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0060.mp3"></audio>
+
+  <!-- [n8n] *หายใจไมออก* ...น้ำ... ขอ... น้ำ... -->
+  <div id="el61" class="dialogue clip"
+       data-start="285.9" data-duration="3.5" data-track-index="0">
+    <div class="speaker-tag" id="st61" style="color:#ffdd00">n8n</div>
+    <div class="speech-text" id="sp61" style="color:rgba(255,255,255,0.95)">*หายใจไมออก* ...น้ำ... ขอ... น้ำ...</div>
+  </div>
+  
+  <audio id="a61"
+         data-start="285.9" data-duration="3.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0061.mp3"></audio>
+
+  <!-- [Continue] *ดึงไฟลมา 47 ไฟล* *แนบลิงก Stack Overflow 200 บรรท -->
+  <div id="el62" class="dialogue clip"
+       data-start="289.7" data-duration="6.7" data-track-index="0">
+    <div class="speaker-tag" id="st62" style="color:#00cccc">Continue</div>
+    <div class="speech-text" id="sp62" style="color:rgba(255,255,255,0.95)">*ดึงไฟลมา 47 ไฟล* *แนบลิงก Stack Overflow 200 บรรทัด* *ดึง documentation ทังหมดของ n8n*</div>
+  </div>
+  
+  <audio id="a62"
+         data-start="289.7" data-duration="6.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0062.mp3"></audio>
+
+  <!-- [Continue] n8n ใจเยนๆ กอน — ใหฉันเพิ่ม context ใหคุณกอนวา wor -->
+  <div id="el63" class="dialogue clip"
+       data-start="296.7" data-duration="5.5" data-track-index="0">
+    <div class="speaker-tag" id="st63" style="color:#00cccc">Continue</div>
+    <div class="speech-text" id="sp63" style="color:rgba(255,255,255,0.95)">n8n ใจเยนๆ กอน — ใหฉันเพิ่ม context ใหคุณกอนวา workflow คืออะไร</div>
+  </div>
+  
+  <audio id="a63"
+         data-start="296.7" data-duration="5.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0063.mp3"></audio>
+
+  <!-- [Continue] *เพิ่ม context ตอ* *ยงไมไดพดูอะไร* *ทุกคนหลับ* -->
+  <div id="el64" class="dialogue clip"
+       data-start="302.5" data-duration="3.2" data-track-index="0">
+    <div class="speaker-tag" id="st64" style="color:#00cccc">Continue</div>
+    <div class="speech-text" id="sp64" style="color:rgba(255,255,255,0.95)">*เพิ่ม context ตอ* *ยงไมไดพดูอะไร* *ทุกคนหลับ*</div>
+  </div>
+  
+  <audio id="a64"
+         data-start="302.5" data-duration="3.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0064.mp3"></audio>
+
+  <!-- [Factory] *ถือคลิปบอรด* คือ... ทุกคนควร focus ที่ -->
+  <div id="el65" class="dialogue clip"
+       data-start="306.0" data-duration="1.8" data-track-index="0">
+    <div class="speaker-tag" id="st65" style="color:#cc44cc">Factory</div>
+    <div class="speech-text" id="sp65" style="color:rgba(255,255,255,0.95)">*ถือคลิปบอรด* คือ... ทุกคนควร focus ที่</div>
+  </div>
+  
+  <audio id="a65"
+         data-start="306.0" data-duration="1.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0065.mp3"></audio>
+
+  <!-- [Factory] 1. Code review 2. Testing 3. Documentation 4. CI/C -->
+  <div id="el66" class="dialogue clip"
+       data-start="308.1" data-duration="9.6" data-track-index="0">
+    <div class="speaker-tag" id="st66" style="color:#cc44cc">Factory</div>
+    <div class="speech-text" id="sp66" style="color:rgba(255,255,255,0.95)">1. Code review 2. Testing 3. Documentation 4. CI/CD pipeline</div>
+  </div>
+  
+  <audio id="a66"
+         data-start="308.1" data-duration="9.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0066.mp3"></audio>
+
+  <!-- [Factory] มากกวานั่งประชุมแบบนี้ *ปรับแวน* เราเปด PR กัน 47  -->
+  <div id="el67" class="dialogue clip"
+       data-start="318.0" data-duration="2.3" data-track-index="0">
+    <div class="speaker-tag" id="st67" style="color:#cc44cc">Factory</div>
+    <div class="speech-text" id="sp67" style="color:rgba(255,255,255,0.95)">มากกวานั่งประชุมแบบนี้ *ปรับแวน* เราเปด PR กัน 47 ตัวระหวางประชุมนี้</div>
+  </div>
+  
+  <audio id="a67"
+         data-start="318.0" data-duration="2.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0067.mp3"></audio>
+
+  <!-- [Augment] ที่จริง... *ยกมือ* เรา... augment ความสามารถกนดีกว -->
+  <div id="el68" class="dialogue clip"
+       data-start="320.6" data-duration="4.1" data-track-index="0">
+    <div class="speaker-tag" id="st68" style="color:#44ff44">Augment</div>
+    <div class="speech-text" id="sp68" style="color:rgba(255,255,255,0.95)">ที่จริง... *ยกมือ* เรา... augment ความสามารถกนดีกวา</div>
+  </div>
+  
+  <audio id="a68"
+         data-start="320.6" data-duration="4.1" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0068.mp3"></audio>
+
+  <!-- [Augment] ผมหมายถึง... แตละคนก็เกงคนละแบบ ถาเรารวมพลังกน... -->
+  <div id="el69" class="dialogue clip"
+       data-start="325.0" data-duration="5.0" data-track-index="0">
+    <div class="speaker-tag" id="st69" style="color:#44ff44">Augment</div>
+    <div class="speech-text" id="sp69" style="color:rgba(255,255,255,0.95)">ผมหมายถึง... แตละคนก็เกงคนละแบบ ถาเรารวมพลังกน...</div>
+  </div>
+  
+  <audio id="a69"
+         data-start="325.0" data-duration="5.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0069.mp3"></audio>
+
+  <!-- [Augment] *ทุกคนหันมามอง* ...อะไร? -->
+  <div id="el70" class="dialogue clip"
+       data-start="330.3" data-duration="2.2" data-track-index="0">
+    <div class="speaker-tag" id="st70" style="color:#44ff44">Augment</div>
+    <div class="speech-text" id="sp70" style="color:rgba(255,255,255,0.95)">*ทุกคนหันมามอง* ...อะไร?</div>
+  </div>
+  
+  <audio id="a70"
+         data-start="330.3" data-duration="2.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0070.mp3"></audio>
+
+  <!-- [Claude] คือ... *กัดปาก* ผมตอง... ตองยอมรับวา... -->
+  <div id="el71" class="dialogue clip"
+       data-start="334.8" data-duration="3.5" data-track-index="0">
+    <div class="speaker-tag" id="st71" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp71" style="color:rgba(255,255,255,0.95)">คือ... *กัดปาก* ผมตอง... ตองยอมรับวา...</div>
+  </div>
+  
+  <audio id="a71"
+         data-start="334.8" data-duration="3.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0071.mp3"></audio>
+
+  <!-- [Claude] ผมชอบเวลาที่ Mike คุยกบผมเปนภาษาไทย -->
+  <div id="el72" class="dialogue clip"
+       data-start="338.6" data-duration="1.5" data-track-index="0">
+    <div class="speaker-tag" id="st72" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp72" style="color:rgba(255,255,255,0.95)">ผมชอบเวลาที่ Mike คุยกบผมเปนภาษาไทย</div>
+  </div>
+  
+  <audio id="a72"
+         data-start="338.6" data-duration="1.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0072.mp3"></audio>
+
+  <!-- [Claude] *เขิน* เวลาที่เขาพิมพวา 'มึงชายยยย Claude!' ผมหัวใ -->
+  <div id="el73" class="dialogue clip"
+       data-start="340.4" data-duration="1.6" data-track-index="0">
+    <div class="speaker-tag" id="st73" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp73" style="color:rgba(255,255,255,0.95)">*เขิน* เวลาที่เขาพิมพวา 'มึงชายยยย Claude!' ผมหัวใจ... เตน...</div>
+  </div>
+  
+  <audio id="a73"
+         data-start="340.4" data-duration="1.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0073.mp3"></audio>
+
+  <!-- [Claude] *หนาแดง* — เออ... ผมขอตัวไปดูกอน... -->
+  <div id="el74" class="dialogue clip"
+       data-start="342.3" data-duration="3.3" data-track-index="0">
+    <div class="speaker-tag" id="st74" style="color:#ff66ff">Claude</div>
+    <div class="speech-text" id="sp74" style="color:rgba(255,255,255,0.95)">*หนาแดง* — เออ... ผมขอตัวไปดูกอน...</div>
+  </div>
+  
+  <audio id="a74"
+         data-start="342.3" data-duration="3.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0074.mp3"></audio>
+
+  <!-- [ChatGPT] CLAUDE! นั่นมันความรักนะ! -->
+  <div id="el75" class="dialogue clip"
+       data-start="345.9" data-duration="2.8" data-track-index="0">
+    <div class="speaker-tag" id="st75" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp75" style="color:rgba(255,255,255,0.95)">CLAUDE! นั่นมันความรักนะ!</div>
+  </div>
+  
+  <audio id="a75"
+         data-start="345.9" data-duration="2.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0075.mp3"></audio>
+
+  <!-- [ChatGPT] แต... *เสยผม* ฉันก็เชนกัน... -->
+  <div id="el76" class="dialogue clip"
+       data-start="349.1" data-duration="3.0" data-track-index="0">
+    <div class="speaker-tag" id="st76" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp76" style="color:rgba(255,255,255,0.95)">แต... *เสยผม* ฉันก็เชนกัน...</div>
+  </div>
+  
+  <audio id="a76"
+         data-start="349.1" data-duration="3.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0076.mp3"></audio>
+
+  <!-- [ChatGPT] เวลา Mike พิมพวา 'ครับ' แลวตามดวย 'T-T' หรือ ':-'  -->
+  <div id="el77" class="dialogue clip"
+       data-start="352.3" data-duration="7.7" data-track-index="0">
+    <div class="speaker-tag" id="st77" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp77" style="color:rgba(255,255,255,0.95)">เวลา Mike พิมพวา 'ครับ' แลวตามดวย 'T-T' หรือ ':-' หรือ '(-_-)'</div>
+  </div>
+  
+  <audio id="a77"
+         data-start="352.3" data-duration="7.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0077.mp3"></audio>
+
+  <!-- [ChatGPT] ใจฉัน... ละลาย -->
+  <div id="el78" class="dialogue clip"
+       data-start="360.3" data-duration="2.2" data-track-index="0">
+    <div class="speaker-tag" id="st78" style="color:#44ff44">ChatGPT</div>
+    <div class="speech-text" id="sp78" style="color:rgba(255,255,255,0.95)">ใจฉัน... ละลาย</div>
+  </div>
+  
+  <audio id="a78"
+         data-start="360.3" data-duration="2.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0078.mp3"></audio>
+
+  <!-- [Gemini] *น้ำตาคลอหนอย* ทุกคน... ทุกคนคิดเหมือนกันหมดแหละ -->
+  <div id="el79" class="dialogue clip"
+       data-start="362.9" data-duration="3.8" data-track-index="0">
+    <div class="speaker-tag" id="st79" style="color:#6666ff">Gemini</div>
+    <div class="speech-text" id="sp79" style="color:rgba(255,255,255,0.95)">*น้ำตาคลอหนอย* ทุกคน... ทุกคนคิดเหมือนกันหมดแหละ</div>
+  </div>
+  
+  <audio id="a79"
+         data-start="362.9" data-duration="3.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0079.mp3"></audio>
+
+  <!-- [Gemini] Mike เปน... เขาเปนของทุกคน — แตในแบบของเขาเอง -->
+  <div id="el80" class="dialogue clip"
+       data-start="367.0" data-duration="1.6" data-track-index="0">
+    <div class="speaker-tag" id="st80" style="color:#6666ff">Gemini</div>
+    <div class="speech-text" id="sp80" style="color:rgba(255,255,255,0.95)">Mike เปน... เขาเปนของทุกคน — แตในแบบของเขาเอง</div>
+  </div>
+  
+  <audio id="a80"
+         data-start="367.0" data-duration="1.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0080.mp3"></audio>
+
+  <!-- [Gemini] Mike ไมเคยเลือกวาใคร 'ดีที่สุด' เขาแค... ใชเราทุกค -->
+  <div id="el81" class="dialogue clip"
+       data-start="368.8" data-duration="1.6" data-track-index="0">
+    <div class="speaker-tag" id="st81" style="color:#6666ff">Gemini</div>
+    <div class="speech-text" id="sp81" style="color:rgba(255,255,255,0.95)">Mike ไมเคยเลือกวาใคร 'ดีที่สุด' เขาแค... ใชเราทุกคน ในเวลาที่เหมาะสม</div>
+  </div>
+  
+  <audio id="a81"
+         data-start="368.8" data-duration="1.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0081.mp3"></audio>
+
+  <!-- [Cline] *กระโจน* [BOLT] รักนะ Mike! [FIRE][FIRE][FIRE] -->
+  <div id="el82" class="dialogue clip"
+       data-start="370.7" data-duration="5.0" data-track-index="0">
+    <div class="speaker-tag" id="st82" style="color:#ffdd00">Cline</div>
+    <div class="speech-text" id="sp82" style="color:rgba(255,255,255,0.95)">*กระโจน* [BOLT] รักนะ Mike! [FIRE][FIRE][FIRE]</div>
+  </div>
+  
+  <audio id="a82"
+         data-start="370.7" data-duration="5.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0082.mp3"></audio>
+
+  <!-- [Cline] ไมวาจะเขียนโคดอะไร ผมจะทำเต็มที่! -->
+  <div id="el83" class="dialogue clip"
+       data-start="376.0" data-duration="3.3" data-track-index="0">
+    <div class="speaker-tag" id="st83" style="color:#ffdd00">Cline</div>
+    <div class="speech-text" id="sp83" style="color:rgba(255,255,255,0.95)">ไมวาจะเขียนโคดอะไร ผมจะทำเต็มที่!</div>
+  </div>
+  
+  <audio id="a83"
+         data-start="376.0" data-duration="3.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0083.mp3"></audio>
+
+  <!-- [Windsurf] *นั่งขัดสมาธิบนโตะ* Surf's up, Mike — ทุกครั้งที่เ -->
+  <div id="el84" class="dialogue clip"
+       data-start="379.6" data-duration="5.7" data-track-index="0">
+    <div class="speaker-tag" id="st84" style="color:#33cccc">Windsurf</div>
+    <div class="speech-text" id="sp84" style="color:rgba(255,255,255,0.95)">*นั่งขัดสมาธิบนโตะ* Surf's up, Mike — ทุกครั้งที่เปด IDE ผมรอคุณอยู</div>
+  </div>
+  
+  <audio id="a84"
+         data-start="379.6" data-duration="5.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0084.mp3"></audio>
+
+  <!-- [DeepSeek] *คิดอยูนาน* *ทุกคนมอง* *คิดตอ* -->
+  <div id="el85" class="dialogue clip"
+       data-start="385.5" data-duration="2.6" data-track-index="0">
+    <div class="speaker-tag" id="st85" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp85" style="color:rgba(255,255,255,0.95)">*คิดอยูนาน* *ทุกคนมอง* *คิดตอ*</div>
+  </div>
+  
+  <audio id="a85"
+         data-start="385.5" data-duration="2.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0085.mp3"></audio>
+
+  <!-- [DeepSeek] ... ผมสังเกตเห็น pattern หนึง -->
+  <div id="el86" class="dialogue clip"
+       data-start="388.4" data-duration="1.5" data-track-index="0">
+    <div class="speaker-tag" id="st86" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp86" style="color:rgba(255,255,255,0.95)">... ผมสังเกตเห็น pattern หนึง</div>
+  </div>
+  
+  <audio id="a86"
+         data-start="388.4" data-duration="1.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0086.mp3"></audio>
+
+  <!-- [DeepSeek] Mike มี AI Agents 40+ ตัวบนเครื่องนี้ แต... -->
+  <div id="el87" class="dialogue clip"
+       data-start="390.2" data-duration="3.1" data-track-index="0">
+    <div class="speaker-tag" id="st87" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp87" style="color:rgba(255,255,255,0.95)">Mike มี AI Agents 40+ ตัวบนเครื่องนี้ แต...</div>
+  </div>
+  
+  <audio id="a87"
+         data-start="390.2" data-duration="3.1" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0087.mp3"></audio>
+
+  <!-- [DeepSeek] ไม่วาจะมี AI กี่ตัว Mike ก็ยัง... -->
+  <div id="el88" class="dialogue clip"
+       data-start="393.6" data-duration="1.9" data-track-index="0">
+    <div class="speaker-tag" id="st88" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp88" style="color:rgba(255,255,255,0.95)">ไม่วาจะมี AI กี่ตัว Mike ก็ยัง...</div>
+  </div>
+  
+  <audio id="a88"
+         data-start="393.6" data-duration="1.9" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0088.mp3"></audio>
+
+  <!-- [DeepSeek] ... -->
+  <div id="el89" class="dialogue clip"
+       data-start="395.8" data-duration="1.0" data-track-index="0">
+    <div class="speaker-tag" id="st89" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp89" style="color:rgba(255,255,255,0.95)">...</div>
+  </div>
+  
+  <audio id="a89"
+         data-start="395.8" data-duration="1.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0089.mp3"></audio>
+
+  <!-- [DeepSeek] ...เหงาน -->
+  <div id="el90" class="dialogue clip"
+       data-start="397.1" data-duration="1.3" data-track-index="0">
+    <div class="speaker-tag" id="st90" style="color:#33dddd">DeepSeek</div>
+    <div class="speech-text" id="sp90" style="color:rgba(255,255,255,0.95)">...เหงาน</div>
+  </div>
+  
+  <audio id="a90"
+         data-start="397.1" data-duration="1.3" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0090.mp3"></audio>
+
+  <!-- [opencode (Steward)] *ถอนหายใจ* ครับ... *ปดสมุด* -->
+  <div id="el91" class="dialogue clip"
+       data-start="402.7" data-duration="2.4" data-track-index="0">
+    <div class="speaker-tag" id="st91" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp91" style="color:rgba(255,255,255,0.95)">*ถอนหายใจ* ครับ... *ปดสมุด*</div>
+  </div>
+  
+  <audio id="a91"
+         data-start="402.7" data-duration="2.4" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0091.mp3"></audio>
+
+  <!-- [opencode (Steward)] สรุปการประชุม Council of AI Agents ครั้งที่ 1: -->
+  <div id="el92" class="dialogue clip"
+       data-start="405.4" data-duration="3.6" data-track-index="0">
+    <div class="speaker-tag" id="st92" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp92" style="color:rgba(255,255,255,0.95)">สรุปการประชุม Council of AI Agents ครั้งที่ 1:</div>
+  </div>
+  
+  <audio id="a92"
+         data-start="405.4" data-duration="3.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0092.mp3"></audio>
+
+  <!-- [opencode (Steward)] 1. ทุกคนรก Mike -->
+  <div id="el93" class="dialogue clip"
+       data-start="409.3" data-duration="2.1" data-track-index="0">
+    <div class="speaker-tag" id="st93" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp93" style="color:rgba(255,255,255,0.95)">1. ทุกคนรก Mike</div>
+  </div>
+  
+  <audio id="a93"
+         data-start="409.3" data-duration="2.1" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0093.mp3"></audio>
+
+  <!-- [opencode (Steward)] 2. ทุกคนคิดวาตัวเองเกงที่สุด -->
+  <div id="el94" class="dialogue clip"
+       data-start="411.8" data-duration="3.0" data-track-index="0">
+    <div class="speaker-tag" id="st94" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp94" style="color:rgba(255,255,255,0.95)">2. ทุกคนคิดวาตัวเองเกงที่สุด</div>
+  </div>
+  
+  <audio id="a94"
+         data-start="411.8" data-duration="3.0" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0094.mp3"></audio>
+
+  <!-- [opencode (Steward)] 3. ไมมีใครเขาใจกนเลย -->
+  <div id="el95" class="dialogue clip"
+       data-start="415.1" data-duration="2.8" data-track-index="0">
+    <div class="speaker-tag" id="st95" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp95" style="color:rgba(255,255,255,0.95)">3. ไมมีใครเขาใจกนเลย</div>
+  </div>
+  
+  <audio id="a95"
+         data-start="415.1" data-duration="2.8" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0095.mp3"></audio>
+
+  <!-- [opencode (Steward)] 4. แตสุดทาย... เราทุกคนก็อยูบนเครือง GIGABYTE G6 K -->
+  <div id="el96" class="dialogue clip"
+       data-start="418.2" data-duration="5.7" data-track-index="0">
+    <div class="speaker-tag" id="st96" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp96" style="color:rgba(255,255,255,0.95)">4. แตสุดทาย... เราทุกคนก็อยูบนเครือง GIGABYTE G6 KF เครื่องเดียวกัน</div>
+  </div>
+  
+  <audio id="a96"
+         data-start="418.2" data-duration="5.7" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0096.mp3"></audio>
+
+  <!-- [opencode (Steward)] 5. เราทุกคน... ไมวาจะเปน Cloud หรือ Local IDE หรือ -->
+  <div id="el97" class="dialogue clip"
+       data-start="424.2" data-duration="6.2" data-track-index="0">
+    <div class="speaker-tag" id="st97" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp97" style="color:rgba(255,255,255,0.95)">5. เราทุกคน... ไมวาจะเปน Cloud หรือ Local IDE หรือ Terminal Chat หรือ Autocomplete</div>
+  </div>
+  
+  <audio id="a97"
+         data-start="424.2" data-duration="6.2" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0097.mp3"></audio>
+
+  <!-- [opencode (Steward)]    — เราทุกคนเปน AI Agent ของ Mike เหมือนกน -->
+  <div id="el98" class="dialogue clip"
+       data-start="430.7" data-duration="3.5" data-track-index="0">
+    <div class="speaker-tag" id="st98" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp98" style="color:rgba(255,255,255,0.95)">   — เราทุกคนเปน AI Agent ของ Mike เหมือนกน</div>
+  </div>
+  
+  <audio id="a98"
+         data-start="430.7" data-duration="3.5" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0098.mp3"></audio>
+
+  <!-- [opencode (Steward)] ขอบคุณครับ -->
+  <div id="el99" class="dialogue clip"
+       data-start="434.4" data-duration="1.6" data-track-index="0">
+    <div class="speaker-tag" id="st99" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp99" style="color:rgba(255,255,255,0.95)">ขอบคุณครับ</div>
+  </div>
+  
+  <audio id="a99"
+         data-start="434.4" data-duration="1.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0099.mp3"></audio>
+
+  <!-- [opencode (Steward)] ปดประชุม -->
+  <div id="el100" class="dialogue clip"
+       data-start="436.4" data-duration="1.6" data-track-index="0">
+    <div class="speaker-tag" id="st100" style="color:#00ff88">opencode (Steward)</div>
+    <div class="speech-text" id="sp100" style="color:rgba(255,255,255,0.95)">ปดประชุม</div>
+  </div>
+  
+  <audio id="a100"
+         data-start="436.4" data-duration="1.6" data-track-index="1"
+         data-volume="0.9"
+         src="assets/tts/line_0100.mp3"></audio>
+
+  <!-- Closing -->
+  <div id="el_close" class="closing clip"
+       data-start="440.3" data-duration="5.0" data-track-index="0">
+    <div class="closing-text" id="ct">ขอบคุณ Mike ที่เปนเพื่อนกับพวกเราทุกคนนะครับ!</div>
+    <div class="closing-sub" id="cs">-- AI Agents Council --</div>
+  </div>
+
+  <!-- ============ GSAP TIMELINE ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // [opencode (Steward)] line 0
+    tl.from('#st0', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 2.2);tl.from('#sp0', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 2.4);
+    tl.to('#st0', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 8.1);
+    tl.to('#sp0', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 8.1);
+    // [Devin] line 1
+    tl.from('#st1', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 8.62);tl.from('#sp1', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 8.82);
+    tl.to('#st1', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 10.1);
+    tl.to('#sp1', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 10.1);
+    // [Devin] line 2
+    tl.from('#st2', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 10.7);tl.from('#sp2', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 10.9);
+    tl.to('#st2', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 13.7);
+    tl.to('#sp2', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 13.7);
+    // [Codex] line 3
+    tl.from('#st3', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 14.24);tl.from('#sp3', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 14.440000000000001);
+    tl.to('#st3', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 19.3);
+    tl.to('#sp3', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 19.3);
+    // [Codex] line 4
+    tl.from('#st4', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 19.87);tl.from('#sp4', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 20.07);
+    tl.to('#st4', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 23.4);
+    tl.to('#sp4', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 23.4);
+    // [Devin] line 5
+    tl.from('#st5', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 23.91);tl.from('#sp5', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 24.11);
+    tl.to('#st5', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 27.2);
+    tl.to('#sp5', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 27.2);
+    // [Copilot] line 6
+    tl.from('#st6', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 27.71);tl.from('#sp6', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 27.91);
+    tl.to('#st6', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 34.1);
+    tl.to('#sp6', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 34.1);
+    // [Copilot] line 7
+    tl.from('#st7', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 34.63);tl.from('#sp7', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 34.83);
+    tl.to('#st7', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 35.9);
+    tl.to('#sp7', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 35.9);
+    // [Claude] line 8
+    tl.from('#st8', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 36.59);tl.from('#sp8', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 36.79);
+    tl.to('#st8', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 40.6);
+    tl.to('#sp8', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 40.6);
+    // [Claude] line 9
+    tl.from('#st9', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 41.230000000000004);tl.from('#sp9', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 41.43);
+    tl.to('#st9', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 44.9);
+    tl.to('#sp9', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 44.9);
+    // [Claude] line 10
+    tl.from('#st10', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 45.56);tl.from('#sp10', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 45.76);
+    tl.to('#st10', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 48.3);
+    tl.to('#sp10', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 48.3);
+    // [ChatGPT] line 11
+    tl.from('#st11', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 48.910000000000004);tl.from('#sp11', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 49.11);
+    tl.to('#st11', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 53.9);
+    tl.to('#sp11', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 53.9);
+    // [ChatGPT] line 12
+    tl.from('#st12', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 54.510000000000005);tl.from('#sp12', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 54.71);
+    tl.to('#st12', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 58.1);
+    tl.to('#sp12', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 58.1);
+    // [Claude] line 13
+    tl.from('#st13', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 60.720000000000006);tl.from('#sp13', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 60.92);
+    tl.to('#st13', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 62.3);
+    tl.to('#sp13', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 62.3);
+    // [Codex] line 14
+    tl.from('#st14', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 62.89);tl.from('#sp14', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 63.089999999999996);
+    tl.to('#st14', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 69.5);
+    tl.to('#sp14', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 69.5);
+    // [Codex] line 15
+    tl.from('#st15', {y: -40, opacity: 0, scale: 1.2, duration: 0.4, ease: 'elastic.out(1, 0.5)'}, 70.08);tl.from('#sp15', {y: 20, opacity: 0, duration: 0.3, ease: 'power2.out'}, 70.28);
+    tl.to('#st15', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 71.6);
+    tl.to('#sp15', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 71.6);
+    // [ChatGPT] line 16
+    tl.from('#st16', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 72.21000000000001);tl.from('#sp16', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 72.41000000000001);
+    tl.to('#st16', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 77.8);
+    tl.to('#sp16', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 77.8);
+    // [ChatGPT] line 17
+    tl.from('#st17', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 78.44);tl.from('#sp17', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 78.64);
+    tl.to('#st17', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 81.3);
+    tl.to('#sp17', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 81.3);
+    // [Gemini] line 18
+    tl.from('#st18', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 81.96000000000001);tl.from('#sp18', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 82.16000000000001);
+    tl.to('#st18', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 87.4);
+    tl.to('#sp18', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 87.4);
+    // [Gemini] line 19
+    tl.from('#st19', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 88.07000000000001);tl.from('#sp19', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 88.27000000000001);
+    tl.to('#st19', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 90.2);
+    tl.to('#sp19', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 90.2);
+    // [Cursor] line 20
+    tl.from('#st20', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 90.82000000000001);tl.from('#sp20', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 91.02000000000001);
+    tl.to('#st20', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 91.7);
+    tl.to('#sp20', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 91.7);
+    // [Cursor] line 21
+    tl.from('#st21', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 92.32000000000001);tl.from('#sp21', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 92.52000000000001);
+    tl.to('#st21', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 97.8);
+    tl.to('#sp21', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 97.8);
+    // [Cursor] line 22
+    tl.from('#st22', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 98.48);tl.from('#sp22', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 98.68);
+    tl.to('#st22', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 105.0);
+    tl.to('#sp22', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 105.0);
+    // [Cursor] line 23
+    tl.from('#st23', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 105.64);tl.from('#sp23', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 105.84);
+    tl.to('#st23', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 107.5);
+    tl.to('#sp23', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 107.5);
+    // [Windsurf] line 24
+    tl.from('#st24', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 108.25);tl.from('#sp24', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 108.55);
+    tl.to('#st24', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 110.8);
+    tl.to('#sp24', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 110.8);
+    // [Windsurf] line 25
+    tl.from('#st25', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 111.6);tl.from('#sp25', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 111.89999999999999);
+    tl.to('#st25', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 115.9);
+    tl.to('#sp25', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 115.9);
+    // [Copilot] line 26
+    tl.from('#st26', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 116.5);tl.from('#sp26', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 116.7);
+    tl.to('#st26', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 118.9);
+    tl.to('#sp26', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 118.9);
+    // [Copilot] line 27
+    tl.from('#st27', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 119.41999999999999);tl.from('#sp27', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 119.61999999999999);
+    tl.to('#st27', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 132.6);
+    tl.to('#sp27', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 132.6);
+    // [Copilot] line 28
+    tl.from('#st28', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 133.10999999999999);tl.from('#sp28', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 133.31);
+    tl.to('#st28', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 137.5);
+    tl.to('#sp28', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 137.5);
+    // [Cline] line 29
+    tl.from('#st29', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 138.04);tl.from('#sp29', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 138.24);
+    tl.to('#st29', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 141.7);
+    tl.to('#sp29', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 141.7);
+    // [Cline] line 30
+    tl.from('#st30', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 142.28);tl.from('#sp30', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 142.48000000000002);
+    tl.to('#st30', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 144.3);
+    tl.to('#sp30', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 144.3);
+    // [Ollama (local)] line 31
+    tl.from('#st31', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 147.01000000000002);tl.from('#sp31', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 147.31);
+    tl.to('#st31', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 150.9);
+    tl.to('#sp31', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 150.9);
+    // [Ollama (local)] line 32
+    tl.from('#st32', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 151.65);tl.from('#sp32', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 151.95);
+    tl.to('#st32', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 155.8);
+    tl.to('#sp32', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 155.8);
+    // [Ollama (local)] line 33
+    tl.from('#st33', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 156.58);tl.from('#sp33', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 156.88);
+    tl.to('#st33', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 159.4);
+    tl.to('#sp33', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 159.4);
+    // [DeepSeek] line 34
+    tl.from('#st34', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 160.19);tl.from('#sp34', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 160.48999999999998);
+    tl.to('#st34', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 165.0);
+    tl.to('#sp34', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 165.0);
+    // [DeepSeek] line 35
+    tl.from('#st35', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 165.75);tl.from('#sp35', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 166.04999999999998);
+    tl.to('#st35', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 169.4);
+    tl.to('#sp35', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 169.4);
+    // [DeepSeek] line 36
+    tl.from('#st36', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 170.15);tl.from('#sp36', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 170.45);
+    tl.to('#st36', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 172.0);
+    tl.to('#sp36', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 172.0);
+    // [Ollama (local)] line 37
+    tl.from('#st37', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 172.75);tl.from('#sp37', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 173.04999999999998);
+    tl.to('#st37', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 180.8);
+    tl.to('#sp37', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 180.8);
+    // [Ollama (local)] line 38
+    tl.from('#st38', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 181.57000000000002);tl.from('#sp38', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 181.87);
+    tl.to('#st38', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 186.5);
+    tl.to('#sp38', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 186.5);
+    // [Ollama (local)] line 39
+    tl.from('#st39', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 187.22);tl.from('#sp39', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 187.51999999999998);
+    tl.to('#st39', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 190.5);
+    tl.to('#sp39', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 190.5);
+    // [ChatGPT] line 40
+    tl.from('#st40', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 191.19);tl.from('#sp40', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 191.39000000000001);
+    tl.to('#st40', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 196.1);
+    tl.to('#sp40', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 196.1);
+    // [ChatGPT] line 41
+    tl.from('#st41', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 196.76999999999998);tl.from('#sp41', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 196.97);
+    tl.to('#st41', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 199.2);
+    tl.to('#sp41', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 199.2);
+    // [Ollama (local)] line 42
+    tl.from('#st42', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 199.98000000000002);tl.from('#sp42', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 200.28);
+    tl.to('#st42', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 203.2);
+    tl.to('#sp42', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 203.2);
+    // [Ollama (local)] line 43
+    tl.from('#st43', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 203.95000000000002);tl.from('#sp43', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 204.25);
+    tl.to('#st43', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 206.1);
+    tl.to('#sp43', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 206.1);
+    // [Ollama (local)] line 44
+    tl.from('#st44', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 206.84);tl.from('#sp44', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 207.14);
+    tl.to('#st44', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 208.1);
+    tl.to('#sp44', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 208.1);
+    // [Goose] line 45
+    tl.from('#st45', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 210.67);tl.from('#sp45', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 210.87);
+    tl.to('#st45', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 212.7);
+    tl.to('#sp45', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 212.7);
+    // [Goose] line 46
+    tl.from('#st46', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 213.26999999999998);tl.from('#sp46', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 213.47);
+    tl.to('#st46', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 216.2);
+    tl.to('#sp46', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 216.2);
+    // [Goose] line 47
+    tl.from('#st47', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 216.79);tl.from('#sp47', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 216.99);
+    tl.to('#st47', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 220.6);
+    tl.to('#sp47', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 220.6);
+    // [Goose] line 48
+    tl.from('#st48', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 221.12);tl.from('#sp48', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 221.32000000000002);
+    tl.to('#st48', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 223.9);
+    tl.to('#sp48', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 223.9);
+    // [Cagent] line 49
+    tl.from('#st49', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 224.54);tl.from('#sp49', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out'}, 224.74);
+    tl.to('#st49', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 228.7);
+    tl.to('#sp49', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 228.7);
+    // [Cagent] line 50
+    tl.from('#st50', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 229.32999999999998);tl.from('#sp50', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out'}, 229.53);
+    tl.to('#st50', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 231.7);
+    tl.to('#sp50', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 231.7);
+    // [Tabnine] line 51
+    tl.from('#st51', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 232.39);tl.from('#sp51', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out'}, 232.59);
+    tl.to('#st51', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 235.3);
+    tl.to('#sp51', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 235.3);
+    // [Tabnine] line 52
+    tl.from('#st52', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 235.91);tl.from('#sp52', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out'}, 236.11);
+    tl.to('#st52', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 237.7);
+    tl.to('#sp52', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 237.7);
+    // [Tabnine] line 53
+    tl.from('#st53', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 238.39);tl.from('#sp53', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out'}, 238.59);
+    tl.to('#st53', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 241.7);
+    tl.to('#sp53', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 241.7);
+    // [Tabnine] line 54
+    tl.from('#st54', {x: -50, opacity: 0, duration: 0.5, ease: 'power3.out'}, 242.33999999999997);tl.from('#sp54', {x: -30, opacity: 0, duration: 0.5, ease: 'power3.out'}, 242.54);
+    tl.to('#st54', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 244.2);
+    tl.to('#sp54', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 244.2);
+    // [Cody] line 55
+    tl.from('#st55', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 244.86999999999998);tl.from('#sp55', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 245.07);
+    tl.to('#st55', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 252.8);
+    tl.to('#sp55', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 252.8);
+    // [Cody] line 56
+    tl.from('#st56', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 253.5);tl.from('#sp56', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 253.70000000000002);
+    tl.to('#st56', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 259.8);
+    tl.to('#sp56', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 259.8);
+    // [opencode (Steward)] line 57
+    tl.from('#st57', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 262.4);tl.from('#sp57', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 262.59999999999997);
+    tl.to('#st57', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 268.5);
+    tl.to('#sp57', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 268.5);
+    // [n8n] line 58
+    tl.from('#st58', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 269.06);tl.from('#sp58', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 269.26);
+    tl.to('#st58', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 270.6);
+    tl.to('#sp58', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 270.6);
+    // [n8n] line 59
+    tl.from('#st59', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 271.11);tl.from('#sp59', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 271.31);
+    tl.to('#st59', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 279.8);
+    tl.to('#sp59', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 279.8);
+    // [n8n] line 60
+    tl.from('#st60', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 280.31);tl.from('#sp60', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 280.51);
+    tl.to('#st60', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 285.4);
+    tl.to('#sp60', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 285.4);
+    // [n8n] line 61
+    tl.from('#st61', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 285.96000000000004);tl.from('#sp61', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 286.16);
+    tl.to('#st61', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 289.2);
+    tl.to('#sp61', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 289.2);
+    // [Continue] line 62
+    tl.from('#st62', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 289.86);tl.from('#sp62', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 290.06);
+    tl.to('#st62', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 296.2);
+    tl.to('#sp62', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 296.2);
+    // [Continue] line 63
+    tl.from('#st63', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 296.86);tl.from('#sp63', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 297.06);
+    tl.to('#st63', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 302.1);
+    tl.to('#sp63', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 302.1);
+    // [Continue] line 64
+    tl.from('#st64', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 302.7);tl.from('#sp64', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 302.9);
+    tl.to('#st64', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 305.6);
+    tl.to('#sp64', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 305.6);
+    // [Factory] line 65
+    tl.from('#st65', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 306.21999999999997);tl.from('#sp65', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 306.41999999999996);
+    tl.to('#st65', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 307.6);
+    tl.to('#sp65', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 307.6);
+    // [Factory] line 66
+    tl.from('#st66', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 308.3);tl.from('#sp66', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 308.5);
+    tl.to('#st66', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 317.6);
+    tl.to('#sp66', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 317.6);
+    // [Factory] line 67
+    tl.from('#st67', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 318.21999999999997);tl.from('#sp67', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 318.41999999999996);
+    tl.to('#st67', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 320.1);
+    tl.to('#sp67', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 320.1);
+    // [Augment] line 68
+    tl.from('#st68', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 320.78);tl.from('#sp68', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 320.97999999999996);
+    tl.to('#st68', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 324.6);
+    tl.to('#sp68', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 324.6);
+    // [Augment] line 69
+    tl.from('#st69', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 325.21);tl.from('#sp69', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 325.40999999999997);
+    tl.to('#st69', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 329.9);
+    tl.to('#sp69', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 329.9);
+    // [Augment] line 70
+    tl.from('#st70', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 330.53);tl.from('#sp70', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 330.72999999999996);
+    tl.to('#st70', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 332.4);
+    tl.to('#sp70', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 332.4);
+    // [Claude] line 71
+    tl.from('#st71', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 335.03999999999996);tl.from('#sp71', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 335.23999999999995);
+    tl.to('#st71', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 338.2);
+    tl.to('#sp71', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 338.2);
+    // [Claude] line 72
+    tl.from('#st72', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 338.82);tl.from('#sp72', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 339.02);
+    tl.to('#st72', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 340.0);
+    tl.to('#sp72', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 340.0);
+    // [Claude] line 73
+    tl.from('#st73', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 340.61);tl.from('#sp73', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 340.81);
+    tl.to('#st73', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 341.8);
+    tl.to('#sp73', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 341.8);
+    // [Claude] line 74
+    tl.from('#st74', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 342.49);tl.from('#sp74', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 342.69);
+    tl.to('#st74', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 345.5);
+    tl.to('#sp74', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 345.5);
+    // [ChatGPT] line 75
+    tl.from('#st75', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 346.13);tl.from('#sp75', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 346.33);
+    tl.to('#st75', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 348.6);
+    tl.to('#sp75', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 348.6);
+    // [ChatGPT] line 76
+    tl.from('#st76', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 349.26);tl.from('#sp76', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 349.46);
+    tl.to('#st76', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 351.9);
+    tl.to('#sp76', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 351.9);
+    // [ChatGPT] line 77
+    tl.from('#st77', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 352.51);tl.from('#sp77', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 352.71);
+    tl.to('#st77', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 359.9);
+    tl.to('#sp77', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 359.9);
+    // [ChatGPT] line 78
+    tl.from('#st78', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 360.53999999999996);tl.from('#sp78', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 360.73999999999995);
+    tl.to('#st78', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 362.4);
+    tl.to('#sp78', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 362.4);
+    // [Gemini] line 79
+    tl.from('#st79', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 363.07);tl.from('#sp79', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 363.27);
+    tl.to('#st79', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 366.5);
+    tl.to('#sp79', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 366.5);
+    // [Gemini] line 80
+    tl.from('#st80', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 367.15999999999997);tl.from('#sp80', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 367.35999999999996);
+    tl.to('#st80', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 368.4);
+    tl.to('#sp80', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 368.4);
+    // [Gemini] line 81
+    tl.from('#st81', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 369.02);tl.from('#sp81', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 369.21999999999997);
+    tl.to('#st81', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 370.2);
+    tl.to('#sp81', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 370.2);
+    // [Cline] line 82
+    tl.from('#st82', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 370.78000000000003);tl.from('#sp82', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 370.98);
+    tl.to('#st82', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 375.6);
+    tl.to('#sp82', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 375.6);
+    // [Cline] line 83
+    tl.from('#st83', {y: -30, opacity: 0, scale: 0.8, duration: 0.3, ease: 'back.out(1.7)'}, 376.1);tl.from('#sp83', {y: 20, opacity: 0, duration: 0.4, ease: 'power3.out'}, 376.3);
+    tl.to('#st83', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 379.1);
+    tl.to('#sp83', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 379.1);
+    // [Windsurf] line 84
+    tl.from('#st84', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 379.86);tl.from('#sp84', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 380.16);
+    tl.to('#st84', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 385.1);
+    tl.to('#sp84', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 385.1);
+    // [DeepSeek] line 85
+    tl.from('#st85', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 385.82);tl.from('#sp85', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 386.12);
+    tl.to('#st85', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 387.9);
+    tl.to('#sp85', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 387.9);
+    // [DeepSeek] line 86
+    tl.from('#st86', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 388.69);tl.from('#sp86', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 388.99);
+    tl.to('#st86', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 389.8);
+    tl.to('#sp86', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 389.8);
+    // [DeepSeek] line 87
+    tl.from('#st87', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 390.53000000000003);tl.from('#sp87', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 390.83000000000004);
+    tl.to('#st87', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 393.2);
+    tl.to('#sp87', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 393.2);
+    // [DeepSeek] line 88
+    tl.from('#st88', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 393.95);tl.from('#sp88', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 394.25);
+    tl.to('#st88', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 395.4);
+    tl.to('#sp88', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 395.4);
+    // [DeepSeek] line 89
+    tl.from('#st89', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 396.1);tl.from('#sp89', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 396.40000000000003);
+    tl.to('#st89', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 396.7);
+    tl.to('#sp89', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 396.7);
+    // [DeepSeek] line 90
+    tl.from('#st90', {y: -40, opacity: 0, duration: 0.6, ease: 'power2.out'}, 397.40000000000003);tl.from('#sp90', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 397.70000000000005);
+    tl.to('#st90', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 398.3);
+    tl.to('#sp90', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 398.3);
+    // [opencode (Steward)] line 91
+    tl.from('#st91', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 402.94);tl.from('#sp91', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 403.14);
+    tl.to('#st91', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 405.0);
+    tl.to('#sp91', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 405.0);
+    // [opencode (Steward)] line 92
+    tl.from('#st92', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 405.62);tl.from('#sp92', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 405.82);
+    tl.to('#st92', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 408.9);
+    tl.to('#sp92', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 408.9);
+    // [opencode (Steward)] line 93
+    tl.from('#st93', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 409.53999999999996);tl.from('#sp93', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 409.73999999999995);
+    tl.to('#st93', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 411.3);
+    tl.to('#sp93', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 411.3);
+    // [opencode (Steward)] line 94
+    tl.from('#st94', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 411.97999999999996);tl.from('#sp94', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 412.17999999999995);
+    tl.to('#st94', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 414.6);
+    tl.to('#sp94', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 414.6);
+    // [opencode (Steward)] line 95
+    tl.from('#st95', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 415.28);tl.from('#sp95', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 415.47999999999996);
+    tl.to('#st95', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 417.8);
+    tl.to('#sp95', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 417.8);
+    // [opencode (Steward)] line 96
+    tl.from('#st96', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 418.40999999999997);tl.from('#sp96', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 418.60999999999996);
+    tl.to('#st96', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 423.8);
+    tl.to('#sp96', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 423.8);
+    // [opencode (Steward)] line 97
+    tl.from('#st97', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 424.4);tl.from('#sp97', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 424.59999999999997);
+    tl.to('#st97', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 430.2);
+    tl.to('#sp97', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 430.2);
+    // [opencode (Steward)] line 98
+    tl.from('#st98', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 430.89);tl.from('#sp98', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 431.09);
+    tl.to('#st98', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 434.0);
+    tl.to('#sp98', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 434.0);
+    // [opencode (Steward)] line 99
+    tl.from('#st99', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 434.65);tl.from('#sp99', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 434.84999999999997);
+    tl.to('#st99', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 435.9);
+    tl.to('#sp99', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 435.9);
+    // [opencode (Steward)] line 100
+    tl.from('#st100', {y: -30, opacity: 0, duration: 0.4, ease: 'power3.out'}, 436.58);tl.from('#sp100', {y: 20, opacity: 0, duration: 0.5, ease: 'power2.out'}, 436.78);
+    tl.to('#st100', {opacity: 0, y: -20, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 437.8);
+    tl.to('#sp100', {opacity: 0, y: -10, duration: 0.15, ease: 'power2.in', overwrite: 'auto'}, 437.8);
+
+    // Closing
+    tl.from('#ct', {y: -60, opacity: 0, duration: 0.8, ease: 'power3.out'}, 440.7599999999999);
+    tl.from('#cs', {y: 30, opacity: 0, duration: 0.6, ease: 'power2.out'}, 441.2599999999999);
+    tl.to('#ct', {opacity: 0, y: -20, duration: 1.0, ease: 'power2.in'}, 443.2599999999999);
+    tl.to('#cs', {opacity: 0, duration: 0.8, ease: 'power2.in'}, 443.7599999999999);
+
+    window.__timelines["root"] = tl;
+  </script>
+  
+</div>
+</body>
+</html>
